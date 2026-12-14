@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NoirStudio — NoirSuite Web Studio</title>
+  <meta name="theme-color" content="#000000" />
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000000'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='11' y1='30' x2='11' y2='34'/%3E%3Cline x1='15' y1='26' x2='15' y2='38'/%3E%3Cline x1='19' y1='21' x2='19' y2='43'/%3E%3Cline x1='23' y1='26' x2='23' y2='38'/%3E%3Cline x1='27' y1='30' x2='27' y2='34'/%3E%3Cpath d='M32 24.5 L43 32 L32 39.5 Z'/%3E%3Cpath d='M23 17 A20 20 0 0 1 35 12 L31 18'/%3E%3Cpath d='M40 12.5 A20 20 0 0 1 53 21 L45 21'/%3E%3Cpath d='M55 26 A20 20 0 0 1 54 40 L48 34'/%3E%3Cpath d='M51 45 A20 20 0 0 1 38 52 L42 45'/%3E%3Cpath d='M33 52 A20 20 0 0 1 21 45 L29 45'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="app-shortcut-icon" rel="shortcut icon" href="" />
+  <link id="app-apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+
+  <style>
+    /* =========================================================================
+       NOIRSUITE LIQUID GLASS DESIGN SYSTEM (ZERO-CDN, OLED DARK & LIGHT/AUTO)
+       ========================================================================= */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --stage-bg: #050507;
+      --stage-deep: #000000;
+      --glass-bg: rgba(20, 20, 25, 0.62);
+      --glass-elevated: rgba(26, 26, 32, 0.82);
+      --glass-hover: rgba(255, 255, 255, 0.08);
+      --glass-active: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+
+      --text-primary: #F5F5F7;
+      --text-secondary: rgba(255, 255, 255, 0.58);
+      --text-tertiary: rgba(255, 255, 255, 0.34);
+
+      --solid-bg: #F5F5F7;
+      --solid-fg: #050507;
+
+      --accent-green: #30D158;
+      --accent-red: #FF453A;
+      --accent-amber: #FFD60A;
+      --accent-blue: #0A84FF;
+
+      --ambient-1: rgba(255, 255, 255, 0.055);
+      --ambient-2: rgba(130, 155, 255, 0.05);
+      --code-bg: rgba(8, 8, 12, 0.78);
+    }
+
+    [data-theme="light"] {
+      --stage-bg: #F2F2F7;
+      --stage-deep: #E5E5EA;
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-elevated: rgba(255, 255, 255, 0.88);
+      --glass-hover: rgba(0, 0, 0, 0.05);
+      --glass-active: rgba(0, 0, 0, 0.1);
+      --glass-border: rgba(0, 0, 0, 0.09);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+
+      --text-primary: #0A0A0C;
+      --text-secondary: rgba(10, 10, 12, 0.58);
+      --text-tertiary: rgba(10, 10, 12, 0.34);
+
+      --solid-bg: #0A0A0C;
+      --solid-fg: #FFFFFF;
+
+      --accent-green: #248A3D;
+      --accent-red: #D70015;
+      --accent-amber: #B25000;
+      --accent-blue: #007AFF;
+
+      --ambient-1: rgba(0, 0, 0, 0.03);
+      --ambient-2: rgba(80, 110, 255, 0.05);
+      --code-bg: rgba(255, 255, 255, 0.82);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: var(--stage-bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60vw 60vw at 16% 10%, var(--ambient-1), transparent 70%),
+        radial-gradient(55vw 55vw at 86% 84%, var(--ambient-2), transparent 72%);
+    }
+
+    #bassEdgeGlow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      box-shadow: inset 0 0 96px rgba(255, 255, 255, 0.24);
+      transition: opacity 0.08s linear;
+    }
+    [data-theme="light"] #bassEdgeGlow {
+      box-shadow: inset 0 0 96px rgba(10, 10, 12, 0.16);
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+    }
+
+    .glass-elevated {
+      background: var(--glass-elevated);
+      backdrop-filter: blur(36px) saturate(190%);
+      -webkit-backdrop-filter: blur(36px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 999px; }
+
+    /* =========================================================================
+       COMPACT BUTTON PRIMITIVES (STRICTLY PREVENT VERTICAL STRETCHING)
+       ========================================================================= */
+    .btn, .btn-primary, .btn-ghost, .icon-btn, .dock-btn {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      height: auto;
+      min-height: 36px;
+      max-height: 48px;
+      flex: 0 0 auto;
+      align-self: auto;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--text-primary);
+      background: transparent;
+      transition: background 0.18s ease, transform 0.15s var(--spring), border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover, .btn-ghost:hover, .icon-btn:hover { background: var(--glass-hover); }
+    .btn:active, .btn-primary:active, .btn-ghost:active, .icon-btn:active, .dock-btn:active { transform: scale(0.96); }
+
+    .btn-ghost {
+      background: var(--glass-hover);
+      border-color: var(--glass-border);
+    }
+    .btn-ghost:hover { background: var(--glass-active); }
+
+    .btn-primary {
+      background: var(--solid-bg);
+      color: var(--solid-fg);
+      font-weight: 600;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-danger {
+      color: var(--accent-red);
+      background: rgba(255, 69, 58, 0.12);
+      border-color: rgba(255, 69, 58, 0.25);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .select-pill {
+      appearance: none;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-hover);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .select-pill option { background: #141418; color: #F5F5F7; }
+
+    /* =========================================================================
+       FLOATING TOP HUD & BOTTOM DOCK
+       ========================================================================= */
+    .top-hud {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      transition: transform 0.38s var(--spring), opacity 0.28s ease;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      min-height: 46px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 2px 6px 2px 2px;
+      border-radius: 999px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .suite-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--glass-hover);
+      max-width: 170px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hide Inspector Toggle on Overview */
+    body[data-tab="intro"] #inspectorToggleBtn {
+      display: none !important;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      transition: transform 0.38s var(--spring), opacity 0.28s ease;
+    }
+
+    .dock-btn {
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 8px 14px;
+    }
+    .dock-btn:hover { color: var(--text-primary); background: var(--glass-hover); }
+    .dock-btn.active {
+      background: var(--solid-bg);
+      color: var(--solid-fg);
+    }
+
+    /* Zen Mode */
+    body.zen-mode .top-hud { transform: translateY(-90px); opacity: 0; pointer-events: none; }
+    body.zen-mode .bottom-dock { transform: translate(-50%, 96px); opacity: 0; pointer-events: none; }
+    body.zen-mode #inspector { transform: translateX(380px); opacity: 0; pointer-events: none; }
+    body.zen-mode .studio-stage { padding: 20px !important; }
+
+    #zenExitBtn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 70;
+      display: none;
+    }
+    body.zen-mode #zenExitBtn { display: inline-flex; }
+
+    /* =========================================================================
+       STRICT STAGE ISOLATION (<main id="workspace">)
+       ========================================================================= */
+    #workspace {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .stage {
+      display: none;
+      width: 100%;
+      height: 100dvh;
+    }
+
+    /* Full-Screen Overview Stage */
+    #stage-intro {
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    #stage-intro.active {
+      display: block;
+    }
+
+    .intro-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 92px clamp(20px, 4vw, 48px) 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Studio Stages (Audio, Video, Code) */
+    .studio-stage {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 76px 20px 88px 20px;
+      overflow: hidden;
+      transition: padding-right 0.35s var(--spring);
+    }
+    .studio-stage.active {
+      display: flex;
+    }
+
+    body.inspector-open:not([data-tab="intro"]) .studio-stage {
+      padding-right: 352px;
+    }
+
+    /* =========================================================================
+       OVERVIEW SHOWCASE COMPONENTS
+       ========================================================================= */
+    .intro-hero {
+      border-radius: 32px;
+      padding: 40px 28px 34px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-emblem {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 42px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-hover);
+      color: var(--text-secondary);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      max-width: 780px;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: clamp(13.5px, 1.5vw, 15.5px);
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .stat-card {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--glass-hover);
+      border: 1px solid var(--glass-border);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 4px;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: 26px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s var(--spring), border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+    [data-theme="light"] .card:hover {
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--glass-hover);
+      border: 1px solid var(--glass-border);
+      display: grid;
+      place-items: center;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .bullet-list li {
+      display: flex;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .bullet-list li::before {
+      content: "•";
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .eco-card {
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .eco-card.is-active {
+      border-color: var(--text-primary);
+      background: var(--glass-active);
+    }
+
+    .eco-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--solid-bg);
+      color: var(--solid-fg);
+    }
+
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .shortcut-card {
+      padding: 12px 14px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .keycap {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--glass-active);
+      border: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .faq-q:hover { background: var(--glass-hover); }
+    .faq-plus {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--text-secondary);
+      transition: transform 0.22s var(--spring);
+    }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Creator & Contact Card */
+    .contact-card {
+      border-radius: 28px;
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .creator-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .creator-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .intro-footer {
+      border-radius: 24px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-link {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .footer-link:hover { text-decoration: underline; }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--glass-hover);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* =========================================================================
+       STUDIO STAGES: AUDIO, VIDEO, CODE
+       ========================================================================= */
+    .stage-panel {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      flex: 1;
+      min-height: 220px;
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #waveformCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #videoCompositor {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .empty-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 24px;
+      background: rgba(5, 5, 7, 0.35);
+    }
+
+    .transport-pill {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .time-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 0 6px;
+    }
+    .time-readout strong { color: var(--text-primary); }
+
+    /* Code Studio */
+    .code-shell {
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 18px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-hover);
+      border: 1px solid var(--glass-border);
+      gap: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: var(--solid-bg);
+      color: var(--solid-fg);
+    }
+
+    .code-split {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .code-split.mode-editor { grid-template-columns: 1fr; }
+    .code-split.mode-editor .preview-pane { display: none; }
+    .code-split.mode-preview { grid-template-columns: 1fr; }
+    .code-split.mode-preview .editor-pane { display: none; }
+
+    .editor-pane, .preview-pane {
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .find-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--glass-border);
+      background: var(--glass-hover);
+      flex-wrap: wrap;
+    }
+    .find-bar.open { display: flex; }
+
+    .editor-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+
+    .line-nums {
+      width: 44px;
+      padding: 14px 8px 14px 0;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-tertiary);
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid var(--glass-border);
+      flex-shrink: 0;
+    }
+
+    #codeTextarea {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 14px 16px;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    #htmlPreviewFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    #mdPreviewPane {
+      flex: 1;
+      padding: 20px 24px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.65;
+      display: none;
+    }
+    #mdPreviewPane h1 { font-size: 1.55em; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.3em; }
+    #mdPreviewPane code { font-family: var(--font-mono); font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--glass-hover); }
+    #mdPreviewPane pre { padding: 12px; border-radius: 14px; background: var(--code-bg); border: 1px solid var(--glass-border); overflow-x: auto; }
+    #mdPreviewPane blockquote { border-left: 3px solid var(--text-secondary); margin: 0.8em 0; padding-left: 12px; color: var(--text-secondary); }
+
+    /* =========================================================================
+       FLOATING CONTROL CENTER (#inspector)
+       ========================================================================= */
+    #inspector {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      bottom: 88px;
+      width: 320px;
+      z-index: 50;
+      border-radius: 28px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.35s var(--spring), opacity 0.25s ease;
+    }
+
+    body.inspector-open:not([data-tab="intro"]) #inspector {
+      display: flex;
+    }
+
+    body[data-tab="intro"] #inspector {
+      display: none !important;
+    }
+
+    .insp-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .insp-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .insp-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 18px;
+    }
+
+    .insp-pane {
+      display: none;
+    }
+    .insp-pane.active {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .ctrl-group:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--glass-active);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--solid-bg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-hover);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--text-secondary); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-hover);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--solid-bg);
+      color: var(--solid-fg);
+      border-color: transparent;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-row > .btn,
+    .btn-row > .btn-primary,
+    .btn-row > .btn-ghost {
+      flex: 1 1 auto;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border: 1px solid transparent;
+    }
+    .file-row:hover { background: var(--glass-hover); }
+    .file-row.active { background: var(--glass-active); border-color: var(--glass-border); font-weight: 600; }
+
+    .mod-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .commit-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--glass-hover);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--glass-hover);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--solid-bg);
+      transition: width 0.12s linear;
+    }
+
+    /* =========================================================================
+       MODALS, DROP OVERLAY & TOASTS
+       ========================================================================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 28px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-card.wide { max-width: 720px; }
+
+    .diff-box {
+      max-height: 55vh;
+      overflow: auto;
+      border-radius: 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--glass-border);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .diff-add { background: rgba(48, 209, 88, 0.16); color: var(--accent-green); padding: 1px 6px; border-radius: 4px; }
+    .diff-del { background: rgba(255, 69, 58, 0.16); color: var(--accent-red); padding: 1px 6px; border-radius: 4px; }
+    .diff-ctx { color: var(--text-secondary); padding: 1px 6px; }
+
+    #toastStack {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE BOTTOM SHEET & GRIDS)
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .stats-grid, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .shortcuts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .status-pill, .suite-badge { display: none; }
+      body.inspector-open:not([data-tab="intro"]) .studio-stage { padding-right: 16px; }
+      .studio-stage { padding: 72px 12px 84px 12px; }
+      .code-split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+      #inspector {
+        left: 12px;
+        right: 12px;
+        top: auto;
+        bottom: 82px;
+        width: auto;
+        max-height: 62dvh;
+      }
+      .dock-btn span { display: none; }
+      .dock-btn { padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body data-tab="intro">
+  <div class="ambient-bg"></div>
+  <div id="bassEdgeGlow"></div>
+
+  <!-- Zen Exit Floating Pill -->
+  <button id="zenExitBtn" class="btn glass" data-i18n="exitZen">Thoát Zen (H)</button>
+
+  <!-- Toast Stack -->
+  <div id="toastStack"></div>
+
+  <!-- =========================================================================
+       FLOATING TOP HUD
+       ========================================================================= -->
+  <header class="top-hud">
+    <div class="hud-pill glass">
+      <button id="brandHomeBtn" class="brand-btn" title="Giới thiệu NoirStudio">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-label="NoirStudio Logo">
+          <rect width="64" height="64" rx="15" fill="#000000"/>
+          <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="11" y1="30" x2="11" y2="34"/>
+            <line x1="15" y1="26" x2="15" y2="38"/>
+            <line x1="19" y1="21" x2="19" y2="43"/>
+            <line x1="23" y1="26" x2="23" y2="38"/>
+            <line x1="27" y1="30" x2="27" y2="34"/>
+            <path d="M32 24.5 L43 32 L32 39.5 Z"/>
+            <path d="M23 17 A20 20 0 0 1 35 12 L31 18"/>
+            <path d="M40 12.5 A20 20 0 0 1 53 21 L45 21"/>
+            <path d="M55 26 A20 20 0 0 1 54 40 L48 34"/>
+            <path d="M51 45 A20 20 0 0 1 38 52 L42 45"/>
+            <path d="M33 52 A20 20 0 0 1 21 45 L29 45"/>
+          </g>
+        </svg>
+        <span class="brand-name">NoirStudio</span>
+        <span class="suite-badge">NOIRSUITE</span>
+      </button>
+      <span id="statusPill" class="status-pill" data-i18n="dockIntro">Giới thiệu</span>
+    </div>
+
+    <div class="hud-pill glass">
+      <label class="btn btn-ghost" style="cursor:pointer;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span data-i18n="importBtn">Mở tệp</span>
+        <input id="globalFileInput" type="file" style="display:none;" />
+      </label>
+
+      <select id="langSelect" class="select-pill" aria-label="Language">
+        <option value="vi">VI</option>
+        <option value="en">EN</option>
+        <option value="ja">JA</option>
+        <option value="ko">KO</option>
+        <option value="zh">ZH</option>
+        <option value="fr">FR</option>
+        <option value="es">ES</option>
+        <option value="de">DE</option>
+      </select>
+
+      <button id="themeBtn" class="btn btn-ghost mono" style="font-size:11px;">Dark</button>
+
+      <button id="feedbackHudBtn" class="icon-btn" title="Góp ý / Email (B)" aria-label="Feedback">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </button>
+
+      <a href="https://www.tiktok.com/@nnt.nw" target="_blank" rel="noopener noreferrer" class="icon-btn" title="TikTok · @nnt.nw" aria-label="TikTok @nnt.nw">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+
+      <button id="zenBtn" class="icon-btn" title="Zen Mode (H)" aria-label="Zen Mode">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+
+      <button id="inspectorToggleBtn" class="icon-btn btn-ghost" title="Control Center" aria-label="Control Center">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       WORKSPACE: 4 STRICTLY ISOLATED SIBLING STAGES
+       ========================================================================= -->
+  <main id="workspace">
+
+    <!-- STAGE 1: FULL-SCREEN OVERVIEW (#stage-intro) -->
+    <section id="stage-intro" class="stage active">
+      <div class="intro-inner">
+        <!-- Hero -->
+        <div class="intro-hero glass">
+          <div class="hero-emblem">
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="none" aria-label="NoirStudio Emblem">
+              <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="11" y1="30" x2="11" y2="34"/>
+                <line x1="15" y1="26" x2="15" y2="38"/>
+                <line x1="19" y1="21" x2="19" y2="43"/>
+                <line x1="23" y1="26" x2="23" y2="38"/>
+                <line x1="27" y1="30" x2="27" y2="34"/>
+                <path d="M32 24.5 L43 32 L32 39.5 Z"/>
+                <path d="M23 17 A20 20 0 0 1 35 12 L31 18"/>
+                <path d="M40 12.5 A20 20 0 0 1 53 21 L45 21"/>
+                <path d="M55 26 A20 20 0 0 1 54 40 L48 34"/>
+                <path d="M51 45 A20 20 0 0 1 38 52 L42 45"/>
+                <path d="M33 52 A20 20 0 0 1 21 45 L29 45"/>
+              </g>
+            </svg>
+          </div>
+          <span class="hero-badge">NOIRSUITE ECOSYSTEM • BY NNTW</span>
+          <h1 class="hero-title" data-i18n="heroTitle">NoirStudio — Trạm Sáng Tạo Đa Năng Toàn Diện</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Chỉnh sửa âm thanh chuyên sâu, dựng &amp; chỉnh màu video thời gian thực, viết mã nguồn đa ngôn ngữ và quản lý phiên bản Git cục bộ — tất cả gói gọn trong một tệp HTML duy nhất với giao diện Liquid Glass tối giản, chạy 100% trên trình duyệt mà không cần cài đặt phần mềm nặng máy.
+          </p>
+          <div class="cta-row">
+            <button class="btn-primary" data-launch="audio">▶ <span data-i18n="launchAudio">Mở Audio Studio</span></button>
+            <button class="btn-ghost" data-launch="video">◆ <span data-i18n="launchVideo">Mở Video Studio</span></button>
+            <button class="btn-ghost" data-launch="code">&lt;/&gt; <span data-i18n="launchCode">Mở Code &amp; Git</span></button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-val">100% Client-Side</div>
+              <div class="stat-sub" data-i18n="stat1">Xử lý cục bộ, riêng tư tuyệt đối, không tải tệp lên máy chủ</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">3 Studio Lõi</div>
+              <div class="stat-sub" data-i18n="stat2">Audio Studio • Video Studio • Code, Markdown &amp; Mini Git</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">8 Ngôn Ngữ</div>
+              <div class="stat-sub" data-i18n="stat3">Chuyển đổi tức thì VI, EN, JA, KO, ZH, FR, ES, DE</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">0 MB Cài Đặt</div>
+              <div class="stat-sub" data-i18n="stat4">Một tệp HTML duy nhất, không phụ thuộc CDN, chạy mượt Offline</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Studios Bento Grid -->
+        <div class="sec-head">
+          <span class="sec-kicker">CORE WORKSPACES</span>
+          <h2 class="sec-title" data-i18n="secCore">Khám phá 3 Phân khu Lõi</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card glass">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3>Audio Studio</h3>
+            <p>Phòng thu xử lý âm thanh Web Audio API với sóng âm tương tác thời gian thực và độ trễ cực thấp.</p>
+            <ul class="bullet-list">
+              <li>Vẽ sóng âm &amp; kéo thả điểm cắt In/Out trực tiếp</li>
+              <li>Bộ lọc EQ 3 băng tần (Bass/Mid/Treble) &amp; Master Volume</li>
+              <li>Chỉnh tốc độ/cao độ với Preset Slowed, Sped Up, Bass Boost</li>
+              <li>Hiệu ứng viền phát sáng theo nhịp Bass &amp; Fade In/Out</li>
+              <li>Tạo nhạc mẫu tức thì &amp; xuất tệp WAV không nén</li>
+            </ul>
+            <button class="btn-ghost" style="width:100%;" data-launch="audio" data-i18n="launchAudio">Mở Audio Studio</button>
+          </div>
+
+          <div class="card glass">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+            </div>
+            <h3>Video Studio</h3>
+            <p>Bộ ghép hình Canvas thời gian thực giúp cắt ghép, chỉnh màu điện ảnh và chèn chữ lên video ngay trên web.</p>
+            <ul class="bullet-list">
+              <li>Cắt đoạn timeline In/Out kèm xem trước trực tiếp</li>
+              <li>Bộ lọc Noir Presets (Noir B&amp;W, Cyber Teal, Warm Cinema)</li>
+              <li>Tinh chỉnh độ sáng, tương phản, bão hòa màu &amp; độ mờ</li>
+              <li>Xoay 90°, lật ngang &amp; chèn chữ Overlay tùy chỉnh vị trí/màu</li>
+              <li>Tạo video mẫu NoirSuite, chụp ảnh PNG &amp; xuất WebM</li>
+            </ul>
+            <button class="btn-ghost" style="width:100%;" data-launch="video" data-i18n="launchVideo">Mở Video Studio</button>
+          </div>
+
+          <div class="card glass">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Code, HTML, Markdown &amp; Git</h3>
+            <p>Trình soạn thảo mã nguồn đa tệp tích hợp xem trước trực tiếp và quản lý phiên bản Mini Git cục bộ.</p>
+            <ul class="bullet-list">
+              <li>Quản lý đa tệp (HTML, CSS, JS, Markdown...), số dòng &amp; Tìm/Thay</li>
+              <li>Xem trước trực tiếp HTML (tự động nhúng style.css &amp; app.js)</li>
+              <li>Trình biên dịch Markdown tích hợp cho tệp README.md</li>
+              <li>Mini Git: tạo Commit Snapshot, khôi phục Checkout nhanh</li>
+              <li>Trình xem Diff từng dòng trực quan ngay trong giao diện</li>
+            </ul>
+            <button class="btn-ghost" style="width:100%;" data-launch="code" data-i18n="launchCode">Mở Code &amp; Git</button>
+          </div>
+        </div>
+
+        <!-- 4 Technology Pillars -->
+        <div class="sec-head">
+          <span class="sec-kicker">ARCHITECTURE &amp; PHILOSOPHY</span>
+          <h2 class="sec-title" data-i18n="secPillars">4 Trụ cột Công nghệ &amp; Thiết kế</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="card glass">
+            <span class="sec-kicker">01 / PRIVACY</span>
+            <h3>Riêng tư tuyệt đối</h3>
+            <p>Mọi tệp âm thanh, video và mã nguồn đều được xử lý cục bộ 100% trên trình duyệt, không gửi dữ liệu ra máy chủ ngoài.</p>
+          </div>
+          <div class="card glass">
+            <span class="sec-kicker">02 / ENGINE</span>
+            <h3>Web Audio &amp; Canvas</h3>
+            <p>Khai thác trực tiếp Web Audio API, OfflineAudioContext, HTML5 Canvas và MediaRecorder cho hiệu năng mượt mà.</p>
+          </div>
+          <div class="card glass">
+            <span class="sec-kicker">03 / PORTABLE</span>
+            <h3>Một tệp duy nhất</h3>
+            <p>Kiến trúc Zero-CDN gói trọn trong 1 tệp HTML. Lưu về máy là dùng được ngay cả khi không có Internet.</p>
+          </div>
+          <div class="card glass">
+            <span class="sec-kicker">04 / LIQUID GLASS</span>
+            <h3>Giao diện thích ứng</h3>
+            <p>Nền OLED đen sâu, kính mờ 32px và Control Center tự động chuyển thành Bottom-Sheet gọn gàng trên di động.</p>
+          </div>
+        </div>
+
+        <!-- NoirSuite Ecosystem -->
+        <div class="sec-head">
+          <span class="sec-kicker">NOIRSUITE FAMILY • BY NNTW</span>
+          <h2 class="sec-title" data-i18n="secEco">Hệ sinh thái NoirSuite</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="eco-card glass">
+            <strong>NoirLight</strong>
+            <p style="margin:0;font-size:12px;color:var(--text-secondary);line-height:1.55;">Ánh sáng Studio &amp; Softbox tối giản giúp căn chỉnh nhiệt độ màu và độ sáng màn hình.</p>
+          </div>
+          <div class="eco-card glass">
+            <strong>NoirFlash</strong>
+            <p style="margin:0;font-size:12px;color:var(--text-secondary);line-height:1.55;">Đèn Flash &amp; dải màu nghệ thuật tối ưu cho chụp ảnh, quay phim và tạo không gian sáng tạo.</p>
+          </div>
+          <div class="eco-card glass">
+            <strong>NoirBass</strong>
+            <p style="margin:0;font-size:12px;color:var(--text-secondary);line-height:1.55;">Trải nghiệm âm thanh sống động với hiệu ứng phản hồi dải trầm trực quan trên màn hình.</p>
+          </div>
+          <div class="eco-card glass is-active">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>NoirStudio</strong>
+              <span class="eco-badge">ACTIVE</span>
+            </div>
+            <p style="margin:0;font-size:12px;line-height:1.55;">Trạm sáng tạo tất-cả-trong-một kết hợp Audio, Video, Code &amp; Mini Git ngay trên trình duyệt.</p>
+          </div>
+        </div>
+
+        <!-- 3-Step Quick Start -->
+        <div class="sec-head">
+          <span class="sec-kicker">QUICK START</span>
+          <h2 class="sec-title" data-i18n="secWorkflow">Bắt đầu Nhanh trong 3 Bước</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card glass">
+            <span class="sec-kicker">BƯỚC 01</span>
+            <h3>Kéo-thả hoặc Tạo dữ liệu mẫu</h3>
+            <p>Thả bất kỳ tệp âm thanh, video hay mã nguồn nào vào màn hình để tự động mở đúng phân khu, hoặc bấm tạo dữ liệu mẫu để thử ngay.</p>
+          </div>
+          <div class="card glass">
+            <span class="sec-kicker">BƯỚC 02</span>
+            <h3>Tinh chỉnh trong Control Center</h3>
+            <p>Mở bảng điều khiển nổi bên phải để cắt đoạn In/Out, chỉnh EQ, áp bộ lọc màu điện ảnh, thêm chữ Overlay hoặc viết code kèm Live Preview.</p>
+          </div>
+          <div class="card glass">
+            <span class="sec-kicker">BƯỚC 03</span>
+            <h3>Xuất thành phẩm hoặc Commit</h3>
+            <p>Xuất trực tiếp tệp âm thanh WAV, video WebM, ảnh chụp PNG sắc nét hoặc lưu lịch sử phiên bản mã nguồn bằng Mini Git.</p>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="sec-head">
+          <span class="sec-kicker">SHORTCUTS</span>
+          <h2 class="sec-title" data-i18n="secShortcuts">Bảng Phím tắt Nhanh</h2>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-card glass"><span>Chuyển 4 phân khu</span><span class="keycap">1 — 4</span></div>
+          <div class="shortcut-card glass"><span>Phát / Tạm dừng Media</span><span class="keycap">Space</span></div>
+          <div class="shortcut-card glass"><span>Bật / Tắt Zen Mode</span><span class="keycap">H</span></div>
+          <div class="shortcut-card glass"><span>Đổi Dark / Light / Auto</span><span class="keycap">T</span></div>
+          <div class="shortcut-card glass"><span data-i18n="shortcutFeedback">Góp ý / Liên hệ Email</span><span class="keycap">B</span></div>
+          <div class="shortcut-card glass"><span>Lưu nhanh / Commit Git</span><span class="keycap">Ctrl / ⌘ + S</span></div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="sec-head">
+          <span class="sec-kicker">FAQ</span>
+          <h2 class="sec-title" data-i18n="secFaq">Câu hỏi Thường gặp</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item glass open">
+            <button class="faq-q"><span>1. Dữ liệu âm thanh, video và mã nguồn của tôi có bị tải lên máy chủ không?</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">Hoàn toàn không. NoirStudio chạy 100% ở phía trình duyệt (Client-Side) bằng Web Audio API, HTML5 Canvas và MediaRecorder. Mọi tệp bạn mở đều nằm hoàn toàn trên thiết bị của bạn.</div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q"><span>2. NoirStudio hỗ trợ những định dạng tệp nào?</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">Audio hỗ trợ MP3, WAV, FLAC, OGG, M4A (xuất WAV). Video hỗ trợ MP4, WebM, MOV (xuất WebM &amp; chụp ảnh PNG). Code hỗ trợ HTML, CSS, JS, TS, Python, JSON, Markdown (.md) và tệp văn bản.</div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q"><span>3. Tôi có thể dùng NoirStudio khi không có mạng Internet không?</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">Có! Vì ứng dụng không phụ thuộc bất kỳ thư viện CDN ngoài nào, bạn chỉ cần lưu tệp HTML duy nhất này về máy là có thể mở và dùng đầy đủ mọi tính năng hoàn toàn ngoại tuyến.</div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q"><span>4. Giao diện có hỗ trợ điện thoại và máy tính bảng không?</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">Có. Trên màn hình nhỏ, bảng điều khiển Control Center tự động biến thành ngăn kéo Bottom-Sheet thân thiện cho thao tác chạm, còn thanh Dock nổi ở đáy giúp chuyển phân khu nhanh bằng một tay.</div>
+          </div>
+          <div class="faq-item glass">
+            <button class="faq-q"><span>5. Chất lượng tệp WAV và WebM sau khi xuất như thế nào?</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">Audio được kết xuất bằng OfflineAudioContext ở định dạng PCM 16-bit WAV không nén, giữ trọn EQ, tốc độ và Fade. Video được ghi trực tiếp từ Canvas ở 30fps định dạng WebM sắc nét.</div>
+          </div>
+        </div>
+
+        <!-- Creator & Official Contact Card -->
+        <div class="sec-head">
+          <span class="sec-kicker">AUTHOR &amp; CONTACT</span>
+          <h2 class="sec-title" data-i18n="contactHeading">Tác giả &amp; Liên hệ chính thức</h2>
+        </div>
+
+        <div id="contact-card" class="contact-card glass">
+          <div class="creator-id">
+            <div class="creator-avatar">NNTW</div>
+            <div>
+              <div style="font-size:15px;font-weight:700;">NNTW · NoirSuite Creator</div>
+              <div style="font-size:12px;color:var(--text-secondary);" data-i18n="authorRole">Liên hệ trực tiếp qua Email hoặc TikTok chính thức</div>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:noirsuite@hotmail.com?subject=%5BNoirStudio%20v1.0%5D%20Li%C3%AAn%20h%E1%BB%87" class="btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="mono">noirsuite@hotmail.com</span>
+            </a>
+
+            <button id="copyEmailBtn" class="btn-ghost">
+              <span data-i18n="copyBtn">Sao chép</span>
+            </button>
+
+            <button id="openFeedbackCardBtn" class="btn-ghost">
+              <span data-i18n="feedbackBtn">Gửi góp ý</span>
+            </button>
+
+            <a href="https://www.tiktok.com/@nnt.nw" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>@nnt.nw ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="intro-footer glass">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div><strong style="color:var(--text-primary);">NoirStudio v1.0</strong> • © NoirSuite · <strong style="color:var(--text-primary);">NNTW</strong></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <a href="mailto:noirsuite@hotmail.com?subject=%5BNoirStudio%20v1.0%5D%20Li%C3%AAn%20h%E1%BB%87" class="footer-link">✉ noirsuite@hotmail.com</a>
+              <span style="opacity:0.35;">•</span>
+              <a href="https://www.tiktok.com/@nnt.nw" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok @nnt.nw ↗</a>
+            </div>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">Web Audio API</span>
+            <span class="tech-tag">HTML5 Canvas</span>
+            <span class="tech-tag">MediaRecorder</span>
+            <span class="tech-tag">Local Mini-Git</span>
+            <span class="tech-tag">Zero-CDN</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- STAGE 2: AUDIO STUDIO (#stage-audio) -->
+    <section id="stage-audio" class="stage studio-stage">
+      <div class="stage-panel glass" style="max-height:460px;">
+        <canvas id="waveformCanvas"></canvas>
+        <div id="audioEmpty" class="empty-overlay">
+          <div style="font-size:18px;font-weight:700;" data-i18n="audioEmptyTitle">Audio Studio</div>
+          <div style="font-size:13px;color:var(--text-secondary);max-width:380px;" data-i18n="audioEmptySub">Kéo thả tệp âm thanh (MP3, WAV, FLAC...) hoặc tạo nhạc mẫu để bắt đầu chỉnh sửa</div>
+          <div class="cta-row">
+            <label class="btn-primary" style="cursor:pointer;">
+              <span data-i18n="uploadAudio">Tải âm thanh</span>
+              <input id="audioFileInput" type="file" accept="audio/*" style="display:none;" />
+            </label>
+            <button id="genDemoBeatBtn" class="btn-ghost" data-i18n="genDemoBeat">Tạo nhạc mẫu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport-pill glass">
+        <button id="audioPlayBtn" class="btn-primary">▶ <span data-i18n="play">Phát</span></button>
+        <button id="audioStopBtn" class="btn-ghost">■</button>
+        <button id="audioLoopBtn" class="btn-ghost" data-i18n="loopOff">Lặp: Tắt</button>
+        <span id="audioTimeReadout" class="time-readout"><strong>00:00</strong> / 00:00</span>
+      </div>
+    </section>
+
+    <!-- STAGE 3: VIDEO STUDIO (#stage-video) -->
+    <section id="stage-video" class="stage studio-stage">
+      <video id="hiddenVideo" playsinline muted style="display:none;"></video>
+      <div class="stage-panel glass" style="background:var(--stage-deep);">
+        <canvas id="videoCompositor"></canvas>
+        <div id="videoEmpty" class="empty-overlay">
+          <div style="font-size:18px;font-weight:700;" data-i18n="videoEmptyTitle">Video Studio</div>
+          <div style="font-size:13px;color:var(--text-secondary);max-width:380px;" data-i18n="videoEmptySub">Tải video MP4/WebM/MOV hoặc tạo video mẫu NoirSuite để chỉnh màu &amp; cắt ghép</div>
+          <div class="cta-row">
+            <label class="btn-primary" style="cursor:pointer;">
+              <span data-i18n="uploadVideo">Tải video</span>
+              <input id="videoFileInput" type="file" accept="video/*" style="display:none;" />
+            </label>
+            <button id="genDemoVideoBtn" class="btn-ghost" data-i18n="genDemoVideo">Tạo video mẫu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport-pill glass" style="width:100%;max-width:780px;">
+        <button id="videoPlayBtn" class="btn-primary">▶</button>
+        <input id="videoScrubber" type="range" min="0" max="100" value="0" step="0.1" style="flex:1;min-width:140px;" />
+        <span id="videoTimeText" class="time-readout">00:00 / 00:00</span>
+      </div>
+    </section>
+
+    <!-- STAGE 4: CODE, HTML, MARKDOWN & GIT (#stage-code) -->
+    <section id="stage-code" class="stage studio-stage">
+      <div class="code-shell">
+        <div class="code-bar glass">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="codeActiveName" class="mono" style="font-size:12px;font-weight:700;">index.html</span>
+            <span id="codeCursorPos" class="mono" style="font-size:11px;color:var(--text-secondary);">Ln 1, Col 1</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="segmented" id="codeViewMode">
+              <button data-mode="editor" data-i18n="viewEditor">Editor</button>
+              <button data-mode="split" class="active" data-i18n="viewSplit">Split</button>
+              <button data-mode="preview" data-i18n="viewPreview">Preview</button>
+            </div>
+            <button id="toggleFindBtn" class="btn-ghost" data-i18n="findBtn">Tìm / Thay</button>
+            <button id="refreshPreviewBtn" class="btn-ghost" data-i18n="refreshBtn">Làm mới</button>
+          </div>
+        </div>
+
+        <div id="codeSplitContainer" class="code-split">
+          <div class="editor-pane glass">
+            <div id="findBar" class="find-bar">
+              <input id="findInput" class="text-input mono" style="flex:1;min-width:110px;" data-i18n-placeholder="findPh" placeholder="Tìm..." />
+              <input id="replaceInput" class="text-input mono" style="flex:1;min-width:110px;" data-i18n-placeholder="replacePh" placeholder="Thay bằng..." />
+              <button id="replaceAllBtn" class="btn-primary" data-i18n="replaceAll">Thay hết</button>
+            </div>
+            <div class="editor-body">
+              <div id="lineNums" class="line-nums">1</div>
+              <textarea id="codeTextarea" spellcheck="false"></textarea>
+            </div>
+          </div>
+
+          <div class="preview-pane glass">
+            <iframe id="htmlPreviewFrame" sandbox="allow-scripts allow-modals"></iframe>
+            <div id="mdPreviewPane"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FLOATING CONTROL CENTER (#inspector)
+       ========================================================================= -->
+  <aside id="inspector" class="glass-elevated">
+    <div class="insp-head">
+      <span id="inspectorTitle" class="insp-title">Controls</span>
+      <button id="closeInspectorBtn" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="insp-body">
+      <!-- AUDIO INSPECTOR PANE -->
+      <div id="insp-audio" class="insp-pane">
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="trimSection">Cắt đoạn (Trim)</span></div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="trimIn">Điểm vào (In)</span><span id="aTrimInVal" class="slider-val">00:00</span></div>
+            <input id="aTrimIn" type="range" min="0" max="100" value="0" step="0.1" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="trimOut">Điểm ra (Out)</span><span id="aTrimOutVal" class="slider-val">00:00</span></div>
+            <input id="aTrimOut" type="range" min="0" max="100" value="100" step="0.1" />
+          </div>
+          <div class="btn-row">
+            <button id="aApplyTrimBtn" class="btn-ghost" data-i18n="applyTrim">Cắt đoạn chọn</button>
+            <button id="aResetBtn" class="btn-ghost" data-i18n="reset">Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="speedSection">Tốc độ &amp; Presets</span></div>
+          <div class="chip-row" id="audioPresets">
+            <button class="chip active" data-preset="original">Original</button>
+            <button class="chip" data-preset="slowed">Slowed</button>
+            <button class="chip" data-preset="spedup">Sped Up</button>
+            <button class="chip" data-preset="bass">Bass Boost</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Speed / Pitch</span><span id="aSpeedVal" class="slider-val">1.00x</span></div>
+            <input id="aSpeed" type="range" min="0.5" max="2.0" value="1.0" step="0.05" />
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="eqSection">3-Band EQ &amp; Âm lượng</span></div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="masterGain">Âm lượng</span><span id="aGainVal" class="slider-val">100%</span></div>
+            <input id="aGain" type="range" min="0" max="2" value="1" step="0.05" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Bass</span><span id="aBassVal" class="slider-val">0 dB</span></div>
+            <input id="aBass" type="range" min="-15" max="15" value="0" step="1" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Mid</span><span id="aMidVal" class="slider-val">0 dB</span></div>
+            <input id="aMid" type="range" min="-15" max="15" value="0" step="1" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Treble</span><span id="aTrebleVal" class="slider-val">0 dB</span></div>
+            <input id="aTreble" type="range" min="-15" max="15" value="0" step="1" />
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="fadeSection">Fade In / Out</span></div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Fade In</span><span id="aFadeInVal" class="slider-val">0.0s</span></div>
+            <input id="aFadeIn" type="range" min="0" max="4" value="0" step="0.1" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Fade Out</span><span id="aFadeOutVal" class="slider-val">0.0s</span></div>
+            <input id="aFadeOut" type="range" min="0" max="4" value="0" step="0.1" />
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="btn-row">
+            <button id="aExportWavBtn" class="btn-primary" data-i18n="exportWav">Xuất WAV</button>
+          </div>
+          <div id="aExportProgress" style="display:none;flex-direction:column;gap:5px;">
+            <div class="progress-track"><div id="aExportBar" class="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO INSPECTOR PANE -->
+      <div id="insp-video" class="insp-pane">
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="trimSection">Cắt đoạn (Trim)</span></div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="trimIn">Điểm vào (In)</span><span id="vTrimInVal" class="slider-val">00:00</span></div>
+            <input id="vTrimIn" type="range" min="0" max="100" value="0" step="0.1" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="trimOut">Điểm ra (Out)</span><span id="vTrimOutVal" class="slider-val">00:00</span></div>
+            <input id="vTrimOut" type="range" min="0" max="100" value="100" step="0.1" />
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="colorSection">Màu sắc &amp; Noir Presets</span></div>
+          <div class="chip-row" id="videoPresets">
+            <button class="chip active" data-preset="original">Gốc</button>
+            <button class="chip" data-preset="noir">Noir B&amp;W</button>
+            <button class="chip" data-preset="teal">Cyber Teal</button>
+            <button class="chip" data-preset="warm">Warm Cinema</button>
+            <button class="chip" data-preset="contrast">High Contrast</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="brightness">Độ sáng</span><span id="vBrightVal" class="slider-val">100%</span></div>
+            <input id="vBright" type="range" min="40" max="180" value="100" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="contrast">Tương phản</span><span id="vContrastVal" class="slider-val">100%</span></div>
+            <input id="vContrast" type="range" min="50" max="200" value="100" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="saturation">Bão hòa</span><span id="vSatVal" class="slider-val">100%</span></div>
+            <input id="vSat" type="range" min="0" max="200" value="100" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="blur">Làm mờ</span><span id="vBlurVal" class="slider-val">0px</span></div>
+            <input id="vBlur" type="range" min="0" max="12" value="0" />
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="transformSection">Biến đổi</span></div>
+          <div class="btn-row">
+            <button id="vRotateBtn" class="btn-ghost" data-i18n="rotate90">Xoay 90°</button>
+            <button id="vFlipHBtn" class="btn-ghost" data-i18n="flipH">Lật ngang</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="overlaySection">Chèn chữ (Overlay)</span></div>
+          <input id="vTextInput" class="text-input" data-i18n-placeholder="overlayPh" placeholder="Nhập chữ hiển thị..." />
+          <div class="slider-row">
+            <div class="slider-head"><span data-i18n="textSize">Cỡ chữ</span><span id="vTextSizeVal" class="slider-val">32px</span></div>
+            <input id="vTextSize" type="range" min="16" max="72" value="32" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <input id="vTextColor" type="color" value="#FFFFFF" style="width:36px;height:30px;border:none;background:transparent;cursor:pointer;" />
+            <div class="segmented" id="vTextPos" style="flex:1;">
+              <button data-pos="top" style="flex:1;" data-i18n="posTop">Trên</button>
+              <button data-pos="center" style="flex:1;" data-i18n="posCenter">Giữa</button>
+              <button data-pos="bottom" class="active" style="flex:1;" data-i18n="posBottom">Dưới</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="btn-row">
+            <button id="vSnapPngBtn" class="btn-ghost" data-i18n="snapPng">Chụp PNG</button>
+            <button id="vExportWebmBtn" class="btn-primary" data-i18n="exportWebm">Xuất WebM</button>
+          </div>
+          <div id="vExportProgress" style="display:none;flex-direction:column;gap:5px;">
+            <div class="slider-head"><span data-i18n="exporting">Đang xuất...</span><span id="vExportPct" class="slider-val">0%</span></div>
+            <div class="progress-track"><div id="vExportBar" class="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CODE & GIT INSPECTOR PANE -->
+      <div id="insp-code" class="insp-pane">
+        <div class="segmented" id="codeInspTabs" style="width:100%;">
+          <button data-tab="files" class="active" style="flex:1;" data-i18n="tabFiles">Files</button>
+          <button data-tab="git" style="flex:1;" data-i18n="tabGit">Mini Git</button>
+        </div>
+
+        <div id="codeFilesTab" class="ctrl-group">
+          <div class="btn-row">
+            <button id="cNewFileBtn" class="btn-primary" data-i18n="newFile">+ Tệp mới</button>
+            <label class="btn-ghost" style="cursor:pointer;">
+              <span data-i18n="uploadFile">Tải lên</span>
+              <input id="cUploadInput" type="file" style="display:none;" />
+            </label>
+          </div>
+          <div id="fileListContainer" style="display:flex;flex-direction:column;gap:4px;"></div>
+          <div class="btn-row">
+            <button id="cRenameBtn" class="btn-ghost" data-i18n="rename">Đổi tên</button>
+            <button id="cDeleteBtn" class="btn btn-danger" data-i18n="delete">Xóa</button>
+          </div>
+          <div class="btn-row">
+            <button id="cDownloadBtn" class="btn-ghost" data-i18n="downloadFile">Tải tệp</button>
+            <button id="cBundleBtn" class="btn-ghost" data-i18n="downloadAll">Gói JSON</button>
+          </div>
+        </div>
+
+        <div id="codeGitTab" class="ctrl-group" style="display:none;">
+          <div class="ctrl-label"><span data-i18n="gitCommit">Tạo Commit</span></div>
+          <input id="gitMsgInput" class="text-input" data-i18n-placeholder="commitPh" placeholder="Nhập thông điệp commit..." />
+          <button id="gitCommitBtn" class="btn-primary" style="width:100%;" data-i18n="commitBtn">Commit Snapshot</button>
+          <div class="ctrl-label" style="margin-top:6px;"><span data-i18n="gitHistory">Lịch sử Commit</span></div>
+          <div id="gitHistoryContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       FLOATING BOTTOM PILL DOCK
+       ========================================================================= -->
+  <nav class="bottom-dock glass-elevated">
+    <button class="dock-btn active" data-module="intro">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span data-i18n="dockIntro">Giới thiệu</span>
+    </button>
+    <button class="dock-btn" data-module="audio">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span data-i18n="dockAudio">Audio</span>
+    </button>
+    <button class="dock-btn" data-module="video">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+      <span data-i18n="dockVideo">Video</span>
+    </button>
+    <button class="dock-btn" data-module="code">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span data-i18n="dockCode">Code &amp; Git</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================================
+       DRAG & DROP OVERLAY, GENERIC MODAL & FEEDBACK MODAL
+       ========================================================================= -->
+  <div id="dropOverlay" class="overlay">
+    <div class="modal-card glass-elevated" style="text-align:center;align-items:center;border-style:dashed;">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <div style="font-size:17px;font-weight:700;" data-i18n="dropTitle">Thả tệp vào NoirStudio</div>
+      <div style="font-size:13px;color:var(--text-secondary);" data-i18n="dropSub">Tự động mở đúng phân khu Audio, Video hoặc Code</div>
+    </div>
+  </div>
+
+  <div id="appModal" class="overlay">
+    <div id="modalCard" class="modal-card glass-elevated">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="modalTitle" style="margin:0;font-size:16px;font-weight:700;">Modal</h3>
+        <button id="modalCloseBtn" class="icon-btn">✕</button>
+      </div>
+      <div id="modalBody" style="font-size:13px;color:var(--text-secondary);line-height:1.6;"></div>
+      <input id="modalInput" class="text-input mono" style="display:none;" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="modalCancel" class="btn-ghost" data-i18n="cancel">Hủy</button>
+        <button id="modalConfirm" class="btn-primary" data-i18n="confirm">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="feedback-modal" class="overlay">
+    <div class="modal-card glass-elevated">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:16px;font-weight:700;" data-i18n="feedbackTitle">Gửi góp ý &amp; Liên hệ</h3>
+        <button id="fbCloseBtn" class="icon-btn">✕</button>
+      </div>
+      <div class="chip-row" id="fbCategoryChips">
+        <button class="chip active" data-i18n="catFeature">Góp ý tính năng</button>
+        <button class="chip" data-i18n="catBug">Báo lỗi</button>
+        <button class="chip" data-i18n="catContact">Hợp tác &amp; Liên hệ</button>
+      </div>
+      <textarea id="fbMessage" class="text-input" rows="4" style="resize:vertical;line-height:1.5;" data-i18n-placeholder="fbMessagePh" placeholder="Nhập nội dung góp ý, báo lỗi hoặc lời nhắn cho NNTW..."></textarea>
+      <div class="btn-row">
+        <button id="fbSendMailBtn" class="btn-primary" data-i18n="sendEmailBtn">Gửi qua Email</button>
+        <button id="fbCopyBtn" class="btn-ghost" data-i18n="copyContentBtn">Sao chép nội dung</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--glass-border);font-size:11.5px;color:var(--text-secondary);">
+        <span class="mono">noirsuite@hotmail.com</span>
+        <a href="https://www.tiktok.com/@nnt.nw" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok @nnt.nw ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. I18N DICTIONARY (8 LANGUAGES — VI DEFAULT)
+       ========================================================================= */
+    const I18N = {
+      vi: {
+        importBtn: "Mở tệp", exitZen: "Thoát Zen (H)", cancel: "Hủy", confirm: "Xác nhận",
+        dockIntro: "Giới thiệu", dockAudio: "Audio", dockVideo: "Video", dockCode: "Code & Git",
+        heroTitle: "NoirStudio — Trạm Sáng Tạo Đa Năng Toàn Diện",
+        heroDesc: "Chỉnh sửa âm thanh chuyên sâu, dựng & chỉnh màu video thời gian thực, viết mã nguồn đa ngôn ngữ và quản lý phiên bản Git cục bộ — tất cả gói gọn trong một tệp HTML duy nhất với giao diện Liquid Glass tối giản, chạy 100% trên trình duyệt mà không cần cài đặt phần mềm nặng máy.",
+        launchAudio: "Mở Audio Studio", launchVideo: "Mở Video Studio", launchCode: "Mở Code & Git",
+        stat1: "Xử lý cục bộ, riêng tư tuyệt đối, không tải tệp lên máy chủ",
+        stat2: "Audio Studio • Video Studio • Code, Markdown & Mini Git",
+        stat3: "Chuyển đổi tức thì VI, EN, JA, KO, ZH, FR, ES, DE",
+        stat4: "Một tệp HTML duy nhất, không phụ thuộc CDN, chạy mượt Offline",
+        secCore: "Khám phá 3 Phân khu Lõi", secPillars: "4 Trụ cột Công nghệ & Thiết kế",
+        secEco: "Hệ sinh thái NoirSuite", secWorkflow: "Bắt đầu Nhanh trong 3 Bước",
+        secShortcuts: "Bảng Phím tắt Nhanh", secFaq: "Câu hỏi Thường gặp",
+        shortcutFeedback: "Góp ý / Liên hệ Email", contactHeading: "Tác giả & Liên hệ chính thức",
+        authorRole: "Liên hệ trực tiếp qua Email hoặc TikTok chính thức", copyBtn: "Sao chép",
+        copiedEmail: "Đã sao chép noirsuite@hotmail.com", feedbackBtn: "Gửi góp ý", feedbackTitle: "Gửi góp ý & Liên hệ",
+        catFeature: "Góp ý tính năng", catBug: "Báo lỗi", catContact: "Hợp tác & Liên hệ",
+        fbMessagePh: "Nhập nội dung góp ý, báo lỗi hoặc lời nhắn cho NNTW...",
+        sendEmailBtn: "Gửi qua Email", copyContentBtn: "Sao chép nội dung", copiedContent: "Đã sao chép nội dung góp ý",
+        inspectorAudio: "Audio Controls", inspectorVideo: "Video Controls", inspectorCode: "Files & Mini Git",
+        audioEmptyTitle: "Audio Studio", audioEmptySub: "Kéo thả tệp âm thanh (MP3, WAV, FLAC...) hoặc tạo nhạc mẫu để bắt đầu chỉnh sửa",
+        uploadAudio: "Tải âm thanh", genDemoBeat: "Tạo nhạc mẫu", play: "Phát", pause: "Tạm dừng",
+        loopOff: "Lặp: Tắt", loopOn: "Lặp: Bật", trimSection: "Cắt đoạn (Trim)", trimIn: "Điểm vào (In)", trimOut: "Điểm ra (Out)",
+        applyTrim: "Cắt đoạn chọn", reset: "Đặt lại", speedSection: "Tốc độ & Presets", eqSection: "3-Band EQ & Âm lượng",
+        masterGain: "Âm lượng", fadeSection: "Fade In / Out", exportWav: "Xuất WAV",
+        videoEmptyTitle: "Video Studio", videoEmptySub: "Tải video MP4/WebM/MOV hoặc tạo video mẫu NoirSuite để chỉnh màu & cắt ghép",
+        uploadVideo: "Tải video", genDemoVideo: "Tạo video mẫu", colorSection: "Màu sắc & Noir Presets",
+        brightness: "Độ sáng", contrast: "Tương phản", saturation: "Bão hòa", blur: "Làm mờ",
+        transformSection: "Biến đổi", rotate90: "Xoay 90°", flipH: "Lật ngang",
+        overlaySection: "Chèn chữ (Overlay)", overlayPh: "Nhập chữ hiển thị...", textSize: "Cỡ chữ",
+        posTop: "Trên", posCenter: "Giữa", posBottom: "Dưới", snapPng: "Chụp PNG", exportWebm: "Xuất WebM", exporting: "Đang xuất...",
+        viewEditor: "Editor", viewSplit: "Split", viewPreview: "Preview", findBtn: "Tìm / Thay", refreshBtn: "Làm mới",
+        findPh: "Tìm...", replacePh: "Thay bằng...", replaceAll: "Thay hết",
+        tabFiles: "Files", tabGit: "Mini Git", newFile: "+ Tệp mới", uploadFile: "Tải lên", rename: "Đổi tên", delete: "Xóa",
+        downloadFile: "Tải tệp", downloadAll: "Gói JSON", gitCommit: "Tạo Commit", commitPh: "Nhập thông điệp commit...",
+        commitBtn: "Commit Snapshot", gitHistory: "Lịch sử Commit", dropTitle: "Thả tệp vào NoirStudio",
+        dropSub: "Tự động mở đúng phân khu Audio, Video hoặc Code"
+      },
+      en: {
+        importBtn: "Import", exitZen: "Exit Zen (H)", cancel: "Cancel", confirm: "Confirm",
+        dockIntro: "Overview", dockAudio: "Audio", dockVideo: "Video", dockCode: "Code & Git",
+        heroTitle: "NoirStudio — All-in-One Creative Web Workstation",
+        heroDesc: "Edit audio with studio precision, grade & trim video in real time, write multi-language code with live previews, and manage versions with Local Mini Git — all inside a single zero-CDN Liquid Glass HTML file.",
+        launchAudio: "Open Audio Studio", launchVideo: "Open Video Studio", launchCode: "Open Code & Git",
+        stat1: "100% local processing, zero server uploads, full privacy",
+        stat2: "Audio Studio • Video Studio • Code, Markdown & Mini Git",
+        stat3: "Instant switching across VI, EN, JA, KO, ZH, FR, ES, DE",
+        stat4: "Single HTML file, zero external CDNs, fully offline-ready",
+        secCore: "Explore 3 Core Studios", secPillars: "4 Technology & Design Pillars",
+        secEco: "NoirSuite Ecosystem", secWorkflow: "3-Step Quick Start",
+        secShortcuts: "Keyboard Shortcuts", secFaq: "Frequently Asked Questions",
+        shortcutFeedback: "Feedback / Email", contactHeading: "Author & Official Contact",
+        authorRole: "Reach out directly via official Email or TikTok", copyBtn: "Copy",
+        copiedEmail: "Copied noirsuite@hotmail.com", feedbackBtn: "Send Feedback", feedbackTitle: "Feedback & Contact",
+        catFeature: "Feature Request", catBug: "Bug Report", catContact: "Contact & Collab",
+        fbMessagePh: "Share your feature idea, bug report, or message for NNTW...",
+        sendEmailBtn: "Send via Email", copyContentBtn: "Copy Content", copiedContent: "Copied feedback content",
+        inspectorAudio: "Audio Controls", inspectorVideo: "Video Controls", inspectorCode: "Files & Mini Git",
+        audioEmptyTitle: "Audio Studio", audioEmptySub: "Drop audio files (MP3, WAV, FLAC...) or generate a demo beat to start editing",
+        uploadAudio: "Upload Audio", genDemoBeat: "Demo Beat", play: "Play", pause: "Pause",
+        loopOff: "Loop: Off", loopOn: "Loop: On", trimSection: "Trim Selection", trimIn: "Trim In", trimOut: "Trim Out",
+        applyTrim: "Apply Trim", reset: "Reset", speedSection: "Speed & Presets", eqSection: "3-Band EQ & Gain",
+        masterGain: "Volume", fadeSection: "Fade In / Out", exportWav: "Export WAV",
+        videoEmptyTitle: "Video Studio", videoEmptySub: "Upload MP4/WebM/MOV or generate a NoirSuite demo clip to grade & trim",
+        uploadVideo: "Upload Video", genDemoVideo: "Demo Video", colorSection: "Color & Noir Presets",
+        brightness: "Brightness", contrast: "Contrast", saturation: "Saturation", blur: "Blur",
+        transformSection: "Transform", rotate90: "Rotate 90°", flipH: "Flip H",
+        overlaySection: "Text Overlay", overlayPh: "Enter overlay text...", textSize: "Font Size",
+        posTop: "Top", posCenter: "Center", posBottom: "Bottom", snapPng: "Snap PNG", exportWebm: "Export WebM", exporting: "Exporting...",
+        viewEditor: "Editor", viewSplit: "Split", viewPreview: "Preview", findBtn: "Find / Replace", refreshBtn: "Refresh",
+        findPh: "Find...", replacePh: "Replace with...", replaceAll: "Replace All",
+        tabFiles: "Files", tabGit: "Mini Git", newFile: "+ New File", uploadFile: "Upload", rename: "Rename", delete: "Delete",
+        downloadFile: "Download", downloadAll: "Bundle JSON", gitCommit: "Create Commit", commitPh: "Commit message...",
+        commitBtn: "Commit Snapshot", gitHistory: "Commit History", dropTitle: "Drop into NoirStudio",
+        dropSub: "Auto-routes Audio, Video, or Source Code"
+      },
+      ja: { importBtn: "開く", exitZen: "Zen終了 (H)", dockIntro: "概要", dockAudio: "Audio", dockVideo: "Video", dockCode: "Code & Git", exportWav: "WAV出力", exportWebm: "WebM出力", snapPng: "PNG保存", sendEmailBtn: "メールで送信", copyBtn: "コピー", feedbackBtn: "フィードバック" },
+      ko: { importBtn: "열기", exitZen: "Zen 종료 (H)", dockIntro: "소개", dockAudio: "Audio", dockVideo: "Video", dockCode: "Code & Git", exportWav: "WAV 내보내기", exportWebm: "WebM 내보내기", snapPng: "PNG 저장", sendEmailBtn: "이메일 보내기", copyBtn: "복사", feedbackBtn: "피드백" },
+      zh: { importBtn: "导入", exitZen: "退出 Zen (H)", dockIntro: "介绍", dockAudio: "音频", dockVideo: "视频", dockCode: "代码 & Git", exportWav: "导出 WAV", exportWebm: "导出 WebM", snapPng: "截取 PNG", sendEmailBtn: "通过邮件发送", copyBtn: "复制", feedbackBtn: "发送反馈" },
+      fr: { importBtn: "Importer", exitZen: "Quitter Zen (H)", dockIntro: "Aperçu", dockAudio: "Audio", dockVideo: "Vidéo", dockCode: "Code & Git", exportWav: "Exporter WAV", exportWebm: "Exporter WebM", snapPng: "PNG", sendEmailBtn: "Envoyer par E-mail", copyBtn: "Copier", feedbackBtn: "Avis" },
+      es: { importBtn: "Importar", exitZen: "Salir Zen (H)", dockIntro: "Inicio", dockAudio: "Audio", dockVideo: "Video", dockCode: "Código & Git", exportWav: "Exportar WAV", exportWebm: "Exportar WebM", snapPng: "PNG", sendEmailBtn: "Enviar por Correo", copyBtn: "Copiar", feedbackBtn: "Opinión" },
+      de: { importBtn: "Import", exitZen: "Zen aus (H)", dockIntro: "Übersicht", dockAudio: "Audio", dockVideo: "Video", dockCode: "Code & Git", exportWav: "WAV Export", exportWebm: "WebM Export", snapPng: "PNG", sendEmailBtn: "Per E-Mail senden", copyBtn: "Kopieren", feedbackBtn: "Feedback" }
+    };
+
+    let currentLang = 'vi';
+    let currentTab = 'intro';
+    let themeMode = 'dark';
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
+    }
+
+    function applyI18n(lang) {
+      currentLang = I18N[lang] ? lang : 'vi';
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      updateInspectorHeader();
+      document.getElementById('audioLoopBtn').textContent = audioLoop ? t('loopOn') : t('loopOff');
+    }
+    document.getElementById('langSelect').addEventListener('change', e => applyI18n(e.target.value));
+
+    /* =========================================================================
+       2. THEME, ZEN MODE, TOASTS, CLIPBOARD & MODALS
+       ========================================================================= */
+    function applyTheme() {
+      const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const eff = themeMode === 'auto' ? (sysDark ? 'dark' : 'light') : themeMode;
+      document.documentElement.setAttribute('data-theme', eff);
+      document.getElementById('themeBtn').textContent = { dark: 'Dark', light: 'Light', auto: 'Auto' }[themeMode];
+      drawWaveform();
+    }
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themeMode === 'auto') applyTheme(); });
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const order = ['dark', 'light', 'auto'];
+      themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+      applyTheme();
+    });
+
+    function toggleZen() {
+      document.body.classList.toggle('zen-mode');
+      setTimeout(resizeWaveform, 320);
+    }
+    document.getElementById('zenBtn').addEventListener('click', toggleZen);
+    document.getElementById('zenExitBtn').addEventListener('click', toggleZen);
+
+    function showToast(msg) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'toast glass-elevated';
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2300);
+    }
+
+    function copyTextSafe(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+      showToast(msg);
+    }
+
+    function triggerDownload(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+
+    function openModal({ title, html = '', showInput = false, defaultValue = '', wide = false, hideCancel = false }) {
+      return new Promise(resolve => {
+        const ov = document.getElementById('appModal');
+        const card = document.getElementById('modalCard');
+        const inp = document.getElementById('modalInput');
+        const body = document.getElementById('modalBody');
+        const cancel = document.getElementById('modalCancel');
+        const ok = document.getElementById('modalConfirm');
+        const close = document.getElementById('modalCloseBtn');
+
+        card.classList.toggle('wide', wide);
+        document.getElementById('modalTitle').textContent = title;
+        body.innerHTML = html; body.style.display = html ? 'block' : 'none';
+        inp.style.display = showInput ? 'block' : 'none'; inp.value = defaultValue;
+        cancel.style.display = hideCancel ? 'none' : 'inline-flex';
+        ov.classList.add('open');
+        if (showInput) setTimeout(() => inp.focus(), 40);
+
+        const done = v => {
+          ov.classList.remove('open');
+          cancel.onclick = ok.onclick = close.onclick = inp.onkeydown = null;
+          resolve(v);
+        };
+        cancel.onclick = close.onclick = () => done(null);
+        ok.onclick = () => done(showInput ? inp.value.trim() : true);
+        inp.onkeydown = e => { if (e.key === 'Enter') done(inp.value.trim()); if (e.key === 'Escape') done(null); };
+      });
+    }
+
+    // Feedback Modal (Shortcut B)
+    const fbModal = document.getElementById('feedback-modal');
+    let fbTopic = 'Góp ý tính năng';
+    function openFeedback() { fbModal.classList.add('open'); setTimeout(() => document.getElementById('fbMessage').focus(), 40); }
+    function closeFeedback() { fbModal.classList.remove('open'); }
+
+    document.getElementById('copyEmailBtn').addEventListener('click', () => copyTextSafe('noirsuite@hotmail.com', t('copiedEmail')));
+    document.getElementById('feedbackHudBtn').addEventListener('click', openFeedback);
+    document.getElementById('openFeedbackCardBtn').addEventListener('click', openFeedback);
+    document.getElementById('fbCloseBtn').addEventListener('click', closeFeedback);
+    fbModal.addEventListener('click', e => { if (e.target === fbModal) closeFeedback(); });
+
+    document.querySelectorAll('#fbCategoryChips .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#fbCategoryChips .chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active'); fbTopic = ch.textContent.trim();
+      });
+    });
+
+    document.getElementById('fbSendMailBtn').addEventListener('click', () => {
+      const msg = document.getElementById('fbMessage').value.trim() || '(Nội dung trống)';
+      const subject = `[NoirStudio v1.0] [${fbTopic}]`;
+      const body = `${msg}\n\n---\nNoirStudio v1.0 (NoirSuite) | Lang: ${currentLang.toUpperCase()}`;
+      window.location.href = `mailto:noirsuite@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      closeFeedback();
+    });
+
+    document.getElementById('fbCopyBtn').addEventListener('click', () => {
+      const msg = document.getElementById('fbMessage').value.trim() || '(Nội dung trống)';
+      copyTextSafe(`To: noirsuite@hotmail.com\nSubject: [NoirStudio v1.0] [${fbTopic}]\n\n${msg}`, t('copiedContent'));
+    });
+
+    /* =========================================================================
+       3. NAVIGATION, STAGE ISOLATION & INSPECTOR CONTROL
+       ========================================================================= */
+    function updateInspectorHeader() {
+      const map = { audio: 'inspectorAudio', video: 'inspectorVideo', code: 'inspectorCode' };
+      document.getElementById('inspectorTitle').textContent = t(map[currentTab] || 'inspectorAudio');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.body.dataset.tab = tab;
+
+      document.querySelectorAll('.stage').forEach(s => s.classList.toggle('active', s.id === `stage-${tab}`));
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.module === tab));
+      document.querySelectorAll('.insp-pane').forEach(p => p.classList.toggle('active', p.id === `insp-${tab}`));
+
+      if (tab === 'intro') {
+        document.body.classList.remove('inspector-open');
+        document.getElementById('statusPill').textContent = t('dockIntro');
+      } else {
+        document.body.classList.add('inspector-open');
+        updateInspectorHeader();
+        if (tab === 'audio') {
+          document.getElementById('statusPill').textContent = audioFileName || 'Audio';
+          setTimeout(resizeWaveform, 40);
+        } else if (tab === 'video') {
+          document.getElementById('statusPill').textContent = videoFileName || 'Video';
+        } else if (tab === 'code') {
+          document.getElementById('statusPill').textContent = activeCodeFile;
+        }
+      }
+    }
+
+    document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.module)));
+    document.querySelectorAll('[data-launch]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.launch)));
+    document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('intro'));
+
+    document.getElementById('inspectorToggleBtn').addEventListener('click', () => {
+      if (currentTab === 'intro') return;
+      document.body.classList.toggle('inspector-open');
+      setTimeout(resizeWaveform, 320);
+    });
+    document.getElementById('closeInspectorBtn').addEventListener('click', () => {
+      document.body.classList.remove('inspector-open');
+      setTimeout(resizeWaveform, 320);
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('#faqList .faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('#faqList .faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Global File Import & Drag-Drop Auto-Routing
+    function routeFile(file) {
+      if (!file) return;
+      if (file.type.startsWith('audio/') || /\.(mp3|wav|ogg|flac|m4a)$/i.test(file.name)) {
+        switchTab('audio'); loadAudioFile(file);
+      } else if (file.type.startsWith('video/') || /\.(mp4|webm|mov|mkv)$/i.test(file.name)) {
+        switchTab('video'); loadVideoFile(file);
+      } else {
+        switchTab('code'); loadCodeFile(file);
+      }
+    }
+    document.getElementById('globalFileInput').addEventListener('change', e => routeFile(e.target.files[0]));
+
+    let dragDepth = 0;
+    window.addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; document.getElementById('dropOverlay').classList.add('open'); });
+    window.addEventListener('dragover', e => e.preventDefault());
+    window.addEventListener('dragleave', () => { dragDepth--; if (dragDepth <= 0) { dragDepth = 0; document.getElementById('dropOverlay').classList.remove('open'); } });
+    window.addEventListener('drop', e => {
+      e.preventDefault(); dragDepth = 0; document.getElementById('dropOverlay').classList.remove('open');
+      if (e.dataTransfer.files[0]) routeFile(e.dataTransfer.files[0]);
+    });
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    /* =========================================================================
+       4. AUDIO STUDIO (Web Audio API + Waveform + EQ + WAV Export)
+       ========================================================================= */
+    let audioCtx = null, origAudioBuf = null, curAudioBuf = null, audioSource = null, analyser = null;
+    let audioFileName = '', audioPlaying = false, audioLoop = false;
+    let aTrimInSec = 0, aTrimOutSec = 0, aPlayStartCtx = 0, aPlayOffset = 0, aRaf = null;
+    let eqBassNode, eqMidNode, eqTrebleNode, masterGainNode;
+
+    const wfCanvas = document.getElementById('waveformCanvas');
+    const wfCtx = wfCanvas.getContext('2d');
+
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function resizeWaveform() {
+      const rect = wfCanvas.parentElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      wfCanvas.width = rect.width * dpr;
+      wfCanvas.height = rect.height * dpr;
+      wfCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWaveform();
+    }
+    window.addEventListener('resize', resizeWaveform);
+
+    function setAudioBuffer(buf, name) {
+      stopAudio();
+      origAudioBuf = buf; curAudioBuf = buf; audioFileName = name;
+      aTrimInSec = 0; aTrimOutSec = buf.duration; aPlayOffset = 0;
+      document.getElementById('aTrimIn').value = 0;
+      document.getElementById('aTrimOut').value = 100;
+      document.getElementById('aTrimInVal').textContent = fmtTime(0);
+      document.getElementById('aTrimOutVal').textContent = fmtTime(buf.duration);
+      document.getElementById('audioEmpty').style.display = 'none';
+      if (currentTab === 'audio') document.getElementById('statusPill').textContent = name;
+      resizeWaveform();
+      updateAudioReadout(0);
+    }
+
+    function loadAudioFile(file) {
+      ensureAudioCtx();
+      file.arrayBuffer().then(ab => audioCtx.decodeAudioData(ab)).then(buf => {
+        setAudioBuffer(buf, file.name);
+        showToast(`Loaded ${file.name}`);
+      }).catch(() => showToast('Không thể giải mã tệp âm thanh'));
+    }
+    document.getElementById('audioFileInput').addEventListener('change', e => e.target.files[0] && loadAudioFile(e.target.files[0]));
+
+    // Procedural Synth Demo Beat
+    document.getElementById('genDemoBeatBtn').addEventListener('click', () => {
+      ensureAudioCtx();
+      const sr = audioCtx.sampleRate, dur = 4.0, len = Math.floor(sr * dur);
+      const buf = audioCtx.createBuffer(2, len, sr);
+      for (let c = 0; c < 2; c++) {
+        const d = buf.getChannelData(c);
+        for (let i = 0; i < len; i++) {
+          const tSec = i / sr;
+          const beat = tSec % 0.5;
+          const kick = Math.sin(2 * Math.PI * (140 * Math.exp(-beat * 18) + 42) * beat) * Math.exp(-beat * 10);
+          const notes = [220, 261.63, 329.63, 392.0];
+          const freq = notes[Math.floor(tSec * 2) % notes.length] * (c === 1 ? 1.003 : 1);
+          const pad = Math.sin(2 * Math.PI * freq * tSec) * 0.22 * (0.6 + 0.4 * Math.sin(tSec * 4));
+          d[i] = Math.max(-0.95, Math.min(0.95, kick * 0.65 + pad));
+        }
+      }
+      setAudioBuffer(buf, 'NoirSuite_Demo_Beat.wav');
+      showToast('Demo Beat Ready');
+    });
+
+    function drawWaveform(playPosSec = aPlayOffset) {
+      const w = wfCanvas.clientWidth, h = wfCanvas.clientHeight;
+      if (!w || !h) return;
+      wfCtx.clearRect(0, 0, w, h);
+      if (!curAudioBuf) return;
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const data = curAudioBuf.getChannelData(0);
+      const step = Math.max(1, Math.floor(data.length / w));
+      const mid = h / 2;
+
+      const inX = (aTrimInSec / curAudioBuf.duration) * w;
+      const outX = (aTrimOutSec / curAudioBuf.duration) * w;
+
+      wfCtx.fillStyle = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)';
+      wfCtx.fillRect(inX, 0, Math.max(0, outX - inX), h);
+
+      for (let x = 0; x < w; x += 3) {
+        let max = 0;
+        const idx = x * step;
+        for (let j = 0; j < step; j++) { const v = Math.abs(data[idx + j] || 0); if (v > max) max = v; }
+        const barH = Math.max(4, max * (h * 0.78));
+        const inSel = x >= inX && x <= outX;
+        wfCtx.fillStyle = inSel ? (isLight ? '#0A0A0C' : '#F5F5F7') : (isLight ? 'rgba(10,10,12,0.22)' : 'rgba(255,255,255,0.22)');
+        wfCtx.fillRect(x, mid - barH / 2, 2, barH);
+      }
+
+      // Trim Markers
+      wfCtx.fillStyle = '#0A84FF';
+      wfCtx.fillRect(inX, 0, 2, h);
+      wfCtx.fillRect(outX - 2, 0, 2, h);
+
+      // Playhead
+      const px = (playPosSec / curAudioBuf.duration) * w;
+      wfCtx.fillStyle = '#FF453A';
+      wfCtx.fillRect(px, 0, 2, h);
+    }
+
+    wfCanvas.addEventListener('pointerdown', e => {
+      if (!curAudioBuf) return;
+      const rect = wfCanvas.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      aPlayOffset = ratio * curAudioBuf.duration;
+      if (audioPlaying) { stopAudio(); startAudio(aPlayOffset); }
+      else { drawWaveform(aPlayOffset); updateAudioReadout(aPlayOffset); }
+    });
+
+    function updateAudioReadout(pos) {
+      const dur = curAudioBuf ? curAudioBuf.duration : 0;
+      document.getElementById('audioTimeReadout').innerHTML = `<strong>${fmtTime(pos)}</strong> / ${fmtTime(dur)}`;
+    }
+
+    function startAudio(fromSec = aTrimInSec) {
+      if (!curAudioBuf) return;
+      ensureAudioCtx();
+      stopAudio();
+
+      const sp = parseFloat(document.getElementById('aSpeed').value);
+      const gn = parseFloat(document.getElementById('aGain').value);
+      const src = audioCtx.createBufferSource();
+      src.buffer = curAudioBuf;
+      src.playbackRate.value = sp;
+
+      eqBassNode = audioCtx.createBiquadFilter(); eqBassNode.type = 'lowshelf'; eqBassNode.frequency.value = 180; eqBassNode.gain.value = parseFloat(document.getElementById('aBass').value);
+      eqMidNode = audioCtx.createBiquadFilter(); eqMidNode.type = 'peaking'; eqMidNode.frequency.value = 1000; eqMidNode.gain.value = parseFloat(document.getElementById('aMid').value);
+      eqTrebleNode = audioCtx.createBiquadFilter(); eqTrebleNode.type = 'highshelf'; eqTrebleNode.frequency.value = 3400; eqTrebleNode.gain.value = parseFloat(document.getElementById('aTreble').value);
+      masterGainNode = audioCtx.createGain(); masterGainNode.gain.value = gn;
+      analyser = audioCtx.createAnalyser(); analyser.fftSize = 128;
+
+      src.connect(eqBassNode); eqBassNode.connect(eqMidNode); eqMidNode.connect(eqTrebleNode);
+      eqTrebleNode.connect(masterGainNode); masterGainNode.connect(analyser); analyser.connect(audioCtx.destination);
+
+      const startAt = Math.max(aTrimInSec, Math.min(fromSec, aTrimOutSec - 0.05));
+      const dur = Math.max(0.05, aTrimOutSec - startAt);
+      src.start(0, startAt, dur);
+
+      audioSource = src; audioPlaying = true; aPlayStartCtx = audioCtx.currentTime; aPlayOffset = startAt;
+      document.getElementById('audioPlayBtn').innerHTML = `⏸ <span>${t('pause')}</span>`;
+
+      src.onended = () => {
+        if (!audioPlaying) return;
+        if (audioLoop) startAudio(aTrimInSec);
+        else { stopAudio(); aPlayOffset = aTrimInSec; drawWaveform(aPlayOffset); updateAudioReadout(aPlayOffset); }
+      };
+
+      const freqData = new Uint8Array(analyser.frequencyBinCount);
+      function tick() {
+        if (!audioPlaying) return;
+        const pos = aPlayOffset + (audioCtx.currentTime - aPlayStartCtx) * parseFloat(document.getElementById('aSpeed').value);
+        drawWaveform(Math.min(pos, curAudioBuf.duration));
+        updateAudioReadout(Math.min(pos, curAudioBuf.duration));
+        analyser.getByteFrequencyData(freqData);
+        const bassAvg = (freqData[0] + freqData[1] + freqData[2] + freqData[3]) / 4 / 255;
+        document.getElementById('bassEdgeGlow').style.opacity = Math.max(0, (bassAvg - 0.35) * 1.4).toFixed(2);
+        aRaf = requestAnimationFrame(tick);
+      }
+      aRaf = requestAnimationFrame(tick);
+    }
+
+    function stopAudio() {
+      audioPlaying = false;
+      if (aRaf) cancelAnimationFrame(aRaf);
+      if (audioSource) { try { audioSource.onended = null; audioSource.stop(); } catch (_) {} audioSource = null; }
+      document.getElementById('bassEdgeGlow').style.opacity = '0';
+      document.getElementById('audioPlayBtn').innerHTML = `▶ <span>${t('play')}</span>`;
+    }
+
+    document.getElementById('audioPlayBtn').addEventListener('click', () => {
+      if (!curAudioBuf) return showToast('Chưa có tệp âm thanh');
+      if (audioPlaying) stopAudio(); else startAudio(aPlayOffset >= aTrimOutSec ? aTrimInSec : aPlayOffset);
+    });
+    document.getElementById('audioStopBtn').addEventListener('click', () => { stopAudio(); aPlayOffset = aTrimInSec; drawWaveform(aPlayOffset); updateAudioReadout(aPlayOffset); });
+    document.getElementById('audioLoopBtn').addEventListener('click', e => {
+      audioLoop = !audioLoop;
+      e.target.textContent = audioLoop ? t('loopOn') : t('loopOff');
+    });
+
+    document.getElementById('aTrimIn').addEventListener('input', e => {
+      if (!curAudioBuf) return;
+      aTrimInSec = Math.min((parseFloat(e.target.value) / 100) * curAudioBuf.duration, aTrimOutSec - 0.1);
+      document.getElementById('aTrimInVal').textContent = fmtTime(aTrimInSec);
+      drawWaveform();
+    });
+    document.getElementById('aTrimOut').addEventListener('input', e => {
+      if (!curAudioBuf) return;
+      aTrimOutSec = Math.max((parseFloat(e.target.value) / 100) * curAudioBuf.duration, aTrimInSec + 0.1);
+      document.getElementById('aTrimOutVal').textContent = fmtTime(aTrimOutSec);
+      drawWaveform();
+    });
+
+    document.getElementById('aApplyTrimBtn').addEventListener('click', () => {
+      if (!curAudioBuf) return;
+      ensureAudioCtx(); stopAudio();
+      const sr = curAudioBuf.sampleRate;
+      const s0 = Math.floor(aTrimInSec * sr), s1 = Math.floor(aTrimOutSec * sr);
+      const len = Math.max(1, s1 - s0);
+      const nb = audioCtx.createBuffer(curAudioBuf.numberOfChannels, len, sr);
+      for (let c = 0; c < curAudioBuf.numberOfChannels; c++) nb.getChannelData(c).set(curAudioBuf.getChannelData(c).subarray(s0, s1));
+      setAudioBuffer(nb, audioFileName);
+      showToast('Trim Applied');
+    });
+
+    document.getElementById('aResetBtn').addEventListener('click', () => {
+      if (!origAudioBuf) return;
+      document.getElementById('aSpeed').value = 1; document.getElementById('aGain').value = 1;
+      document.getElementById('aBass').value = 0; document.getElementById('aMid').value = 0; document.getElementById('aTreble').value = 0;
+      document.getElementById('aFadeIn').value = 0; document.getElementById('aFadeOut').value = 0;
+      syncAudioSliders();
+      setAudioBuffer(origAudioBuf, audioFileName);
+      showToast('Audio Reset');
+    });
+
+    function syncAudioSliders() {
+      const sp = parseFloat(document.getElementById('aSpeed').value);
+      const gn = parseFloat(document.getElementById('aGain').value);
+      const b = parseFloat(document.getElementById('aBass').value);
+      const m = parseFloat(document.getElementById('aMid').value);
+      const tr = parseFloat(document.getElementById('aTreble').value);
+      document.getElementById('aSpeedVal').textContent = `${sp.toFixed(2)}x`;
+      document.getElementById('aGainVal').textContent = `${Math.round(gn * 100)}%`;
+      document.getElementById('aBassVal').textContent = `${b} dB`;
+      document.getElementById('aMidVal').textContent = `${m} dB`;
+      document.getElementById('aTrebleVal').textContent = `${tr} dB`;
+      document.getElementById('aFadeInVal').textContent = `${parseFloat(document.getElementById('aFadeIn').value).toFixed(1)}s`;
+      document.getElementById('aFadeOutVal').textContent = `${parseFloat(document.getElementById('aFadeOut').value).toFixed(1)}s`;
+      if (audioSource) audioSource.playbackRate.value = sp;
+      if (masterGainNode) masterGainNode.gain.value = gn;
+      if (eqBassNode) eqBassNode.gain.value = b;
+      if (eqMidNode) eqMidNode.gain.value = m;
+      if (eqTrebleNode) eqTrebleNode.gain.value = tr;
+    }
+    ['aSpeed', 'aGain', 'aBass', 'aMid', 'aTreble', 'aFadeIn', 'aFadeOut'].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncAudioSliders);
+    });
+
+    document.querySelectorAll('#audioPresets .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#audioPresets .chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active');
+        const map = { original: { sp: 1.0, b: 0 }, slowed: { sp: 0.85, b: 4 }, spedup: { sp: 1.25, b: 0 }, bass: { sp: 1.0, b: 10 } }[ch.dataset.preset];
+        document.getElementById('aSpeed').value = map.sp;
+        document.getElementById('aBass').value = map.b;
+        syncAudioSliders();
+      });
+    });
+
+    document.getElementById('aExportWavBtn').addEventListener('click', async () => {
+      if (!curAudioBuf) return showToast('Chưa có âm thanh để xuất');
+      const wrap = document.getElementById('aExportProgress'), bar = document.getElementById('aExportBar');
+      wrap.style.display = 'flex'; bar.style.width = '30%';
+      const sp = parseFloat(document.getElementById('aSpeed').value);
+      const gn = parseFloat(document.getElementById('aGain').value);
+      const fi = parseFloat(document.getElementById('aFadeIn').value);
+      const fo = parseFloat(document.getElementById('aFadeOut').value);
+      const selDur = Math.max(0.1, aTrimOutSec - aTrimInSec);
+      const outDur = Math.max(0.1, selDur / sp);
+      const sr = curAudioBuf.sampleRate;
+
+      const off = new OfflineAudioContext(curAudioBuf.numberOfChannels, Math.ceil(outDur * sr), sr);
+      const src = off.createBufferSource(); src.buffer = curAudioBuf; src.playbackRate.value = sp;
+      const b = off.createBiquadFilter(); b.type = 'lowshelf'; b.frequency.value = 180; b.gain.value = parseFloat(document.getElementById('aBass').value);
+      const m = off.createBiquadFilter(); m.type = 'peaking'; m.frequency.value = 1000; m.gain.value = parseFloat(document.getElementById('aMid').value);
+      const tr = off.createBiquadFilter(); tr.type = 'highshelf'; tr.frequency.value = 3400; tr.gain.value = parseFloat(document.getElementById('aTreble').value);
+      const g = off.createGain();
+      if (fi > 0) { g.gain.setValueAtTime(0.001, 0); g.gain.linearRampToValueAtTime(gn, Math.min(fi, outDur / 2)); }
+      else g.gain.setValueAtTime(gn, 0);
+      if (fo > 0) { const at = Math.max(0, outDur - Math.min(fo, outDur / 2)); g.gain.setValueAtTime(gn, at); g.gain.linearRampToValueAtTime(0.001, outDur); }
+
+      src.connect(b); b.connect(m); m.connect(tr); tr.connect(g); g.connect(off.destination);
+      src.start(0, aTrimInSec, selDur);
+      const rendered = await off.startRendering();
+      bar.style.width = '100%';
+      triggerDownload(encodeWav(rendered), 'NoirStudio_Audio.wav');
+      setTimeout(() => { wrap.style.display = 'none'; bar.style.width = '0%'; }, 350);
+      showToast('Exported WAV');
+    });
+
+    function encodeWav(buf) {
+      const ch = buf.numberOfChannels, sr = buf.sampleRate, len = buf.length * ch * 2 + 44;
+      const view = new DataView(new ArrayBuffer(len));
+      const ws = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+      ws(0, 'RIFF'); view.setUint32(4, len - 8, true); ws(8, 'WAVE');
+      ws(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+      view.setUint16(22, ch, true); view.setUint32(24, sr, true);
+      view.setUint32(28, sr * ch * 2, true); view.setUint16(32, ch * 2, true);
+      view.setUint16(34, 16, true); ws(36, 'data'); view.setUint32(40, len - 44, true);
+      let off = 44;
+      const chs = Array.from({ length: ch }, (_, i) => buf.getChannelData(i));
+      for (let i = 0; i < buf.length; i++) {
+        for (let c = 0; c < ch; c++) {
+          const s = Math.max(-1, Math.min(1, chs[c][i]));
+          view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          off += 2;
+        }
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    /* =========================================================================
+       5. VIDEO STUDIO (Real-Time Canvas Compositor + PNG + WebM)
+       ========================================================================= */
+    const vEl = document.getElementById('hiddenVideo');
+    const vCanvas = document.getElementById('videoCompositor');
+    const vCtx = vCanvas.getContext('2d');
+    let videoFileName = '', vTrimInSec = 0, vTrimOutSec = 0;
+    let vRotate = 0, vFlipH = 1, vTextPos = 'bottom', vPresetFilter = '';
+
+    function loadVideoFile(file) {
+      vEl.src = URL.createObjectURL(file);
+      videoFileName = file.name;
+      document.getElementById('videoEmpty').style.display = 'none';
+      if (currentTab === 'video') document.getElementById('statusPill').textContent = file.name;
+      showToast(`Loaded ${file.name}`);
+    }
+    document.getElementById('videoFileInput').addEventListener('change', e => e.target.files[0] && loadVideoFile(e.target.files[0]));
+
+    document.getElementById('genDemoVideoBtn').addEventListener('click', () => {
+      showToast('Generating Demo Video...');
+      const c = document.createElement('canvas'); c.width = 720; c.height = 405;
+      const ctx = c.getContext('2d');
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      const rec = new MediaRecorder(c.captureStream(30), { mimeType: mime });
+      const chunks = [];
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      rec.onstop = () => {
+        vEl.src = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+        videoFileName = 'NoirSuite_Demo.webm';
+        document.getElementById('videoEmpty').style.display = 'none';
+        if (currentTab === 'video') document.getElementById('statusPill').textContent = videoFileName;
+        showToast('Demo Video Ready');
+      };
+      rec.start();
+      const t0 = performance.now();
+      function frame(now) {
+        const ts = (now - t0) / 1000;
+        ctx.fillStyle = '#050507'; ctx.fillRect(0, 0, c.width, c.height);
+        const rad = ctx.createRadialGradient(c.width / 2 + Math.cos(ts * 2.2) * 120, c.height / 2 + Math.sin(ts * 1.6) * 60, 20, c.width / 2, c.height / 2, 320);
+        rad.addColorStop(0, 'rgba(255,255,255,0.22)'); rad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rad; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, 68 + Math.sin(ts * 4) * 16, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#F5F5F7'; ctx.font = '700 34px -apple-system, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('NoirStudio', c.width / 2, c.height / 2 + 12);
+        if (ts < 3.0) requestAnimationFrame(frame); else rec.stop();
+      }
+      requestAnimationFrame(frame);
+    });
+
+    function renderVideoFrame() {
+      if (!vEl.videoWidth) return;
+      if (vCanvas.width !== vEl.videoWidth || vCanvas.height !== vEl.videoHeight) {
+        vCanvas.width = vEl.videoWidth; vCanvas.height = vEl.videoHeight;
+      }
+      const w = vCanvas.width, h = vCanvas.height;
+      const b = document.getElementById('vBright').value;
+      const c = document.getElementById('vContrast').value;
+      const s = document.getElementById('vSat').value;
+      const bl = document.getElementById('vBlur').value;
+
+      vCtx.save();
+      vCtx.clearRect(0, 0, w, h);
+      vCtx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px) ${vPresetFilter}`.trim();
+      vCtx.translate(w / 2, h / 2);
+      vCtx.rotate((vRotate * Math.PI) / 180);
+      vCtx.scale(vFlipH, 1);
+      vCtx.drawImage(vEl, -w / 2, -h / 2, w, h);
+      vCtx.restore();
+
+      const txt = document.getElementById('vTextInput').value;
+      if (txt) {
+        const sz = parseInt(document.getElementById('vTextSize').value, 10) || 32;
+        vCtx.save();
+        vCtx.font = `700 ${sz}px -apple-system, sans-serif`;
+        vCtx.fillStyle = document.getElementById('vTextColor').value || '#FFFFFF';
+        vCtx.textAlign = 'center';
+        vCtx.shadowColor = 'rgba(0,0,0,0.85)'; vCtx.shadowBlur = 10;
+        const y = vTextPos === 'top' ? sz + 24 : vTextPos === 'center' ? h / 2 + sz / 3 : h - 28;
+        vCtx.fillText(txt, w / 2, y);
+        vCtx.restore();
+      }
+    }
+
+    function videoLoop() {
+      if (!vEl.paused && !vEl.ended) { renderVideoFrame(); requestAnimationFrame(videoLoop); }
+    }
+
+    vEl.addEventListener('loadedmetadata', () => {
+      vTrimInSec = 0; vTrimOutSec = vEl.duration;
+      document.getElementById('vTrimIn').value = 0; document.getElementById('vTrimOut').value = 100;
+      document.getElementById('vTrimInVal').textContent = fmtTime(0);
+      document.getElementById('vTrimOutVal').textContent = fmtTime(vTrimOutSec);
+      vEl.currentTime = 0.01;
+    });
+    vEl.addEventListener('seeked', renderVideoFrame);
+    vEl.addEventListener('timeupdate', () => {
+      if (!vEl.duration) return;
+      if (vEl.currentTime >= vTrimOutSec && !vEl.paused) {
+        vEl.pause(); vEl.currentTime = vTrimInSec; document.getElementById('videoPlayBtn').textContent = '▶';
+      }
+      document.getElementById('videoScrubber').value = (vEl.currentTime / vEl.duration) * 100;
+      document.getElementById('videoTimeText').textContent = `${fmtTime(vEl.currentTime)} / ${fmtTime(vEl.duration)}`;
+    });
+
+    document.getElementById('videoPlayBtn').addEventListener('click', () => {
+      if (!vEl.src) return showToast('Chưa có video');
+      if (vEl.paused) {
+        if (vEl.currentTime < vTrimInSec || vEl.currentTime >= vTrimOutSec) vEl.currentTime = vTrimInSec;
+        vEl.play(); document.getElementById('videoPlayBtn').textContent = '⏸'; videoLoop();
+      } else { vEl.pause(); document.getElementById('videoPlayBtn').textContent = '▶'; }
+    });
+    document.getElementById('videoScrubber').addEventListener('input', e => {
+      if (vEl.duration) vEl.currentTime = (parseFloat(e.target.value) / 100) * vEl.duration;
+    });
+    document.getElementById('vTrimIn').addEventListener('input', e => {
+      if (!vEl.duration) return;
+      vTrimInSec = Math.min((parseFloat(e.target.value) / 100) * vEl.duration, vTrimOutSec - 0.1);
+      document.getElementById('vTrimInVal').textContent = fmtTime(vTrimInSec);
+      vEl.currentTime = vTrimInSec;
+    });
+    document.getElementById('vTrimOut').addEventListener('input', e => {
+      if (!vEl.duration) return;
+      vTrimOutSec = Math.max((parseFloat(e.target.value) / 100) * vEl.duration, vTrimInSec + 0.1);
+      document.getElementById('vTrimOutVal').textContent = fmtTime(vTrimOutSec);
+    });
+
+    ['vBright', 'vContrast', 'vSat', 'vBlur', 'vTextInput', 'vTextSize', 'vTextColor'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById('vBrightVal').textContent = `${document.getElementById('vBright').value}%`;
+        document.getElementById('vContrastVal').textContent = `${document.getElementById('vContrast').value}%`;
+        document.getElementById('vSatVal').textContent = `${document.getElementById('vSat').value}%`;
+        document.getElementById('vBlurVal').textContent = `${document.getElementById('vBlur').value}px`;
+        document.getElementById('vTextSizeVal').textContent = `${document.getElementById('vTextSize').value}px`;
+        renderVideoFrame();
+      });
+    });
+
+    document.querySelectorAll('#videoPresets .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#videoPresets .chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active');
+        const map = {
+          original: { b: 100, c: 100, s: 100, f: '' },
+          noir: { b: 100, c: 138, s: 0, f: '' },
+          teal: { b: 92, c: 118, s: 110, f: 'hue-rotate(175deg)' },
+          warm: { b: 104, c: 108, s: 118, f: 'sepia(30%)' },
+          contrast: { b: 102, c: 155, s: 120, f: '' }
+        }[ch.dataset.preset];
+        document.getElementById('vBright').value = map.b;
+        document.getElementById('vContrast').value = map.c;
+        document.getElementById('vSat').value = map.s;
+        vPresetFilter = map.f;
+        document.getElementById('vBright').dispatchEvent(new Event('input'));
+      });
+    });
+
+    document.getElementById('vRotateBtn').addEventListener('click', () => { vRotate = (vRotate + 90) % 360; renderVideoFrame(); });
+    document.getElementById('vFlipHBtn').addEventListener('click', () => { vFlipH *= -1; renderVideoFrame(); });
+    document.querySelectorAll('#vTextPos button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#vTextPos button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); vTextPos = b.dataset.pos; renderVideoFrame();
+      });
+    });
+
+    document.getElementById('vSnapPngBtn').addEventListener('click', () => {
+      if (!vEl.videoWidth) return showToast('Chưa có video');
+      renderVideoFrame();
+      vCanvas.toBlob(b => { triggerDownload(b, 'NoirStudio_Frame.png'); showToast('Saved PNG'); });
+    });
+
+    document.getElementById('vExportWebmBtn').addEventListener('click', () => {
+      if (!vEl.videoWidth) return showToast('Chưa có video');
+      const wrap = document.getElementById('vExportProgress'), bar = document.getElementById('vExportBar'), pctEl = document.getElementById('vExportPct');
+      wrap.style.display = 'flex';
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      const rec = new MediaRecorder(vCanvas.captureStream(30), { mimeType: mime });
+      const chunks = [];
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      rec.onstop = () => {
+        wrap.style.display = 'none';
+        triggerDownload(new Blob(chunks, { type: 'video/webm' }), 'NoirStudio_Video.webm');
+        showToast('Exported WebM');
+      };
+      vEl.currentTime = vTrimInSec;
+      rec.start(); vEl.play();
+      function step() {
+        renderVideoFrame();
+        const pct = Math.min(100, Math.max(0, ((vEl.currentTime - vTrimInSec) / Math.max(0.1, vTrimOutSec - vTrimInSec)) * 100));
+        bar.style.width = `${pct}%`; pctEl.textContent = `${Math.round(pct)}%`;
+        if (vEl.currentTime >= vTrimOutSec || vEl.ended) { vEl.pause(); rec.stop(); }
+        else requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    /* =========================================================================
+       6. CODE, HTML, MARKDOWN & MINI GIT STUDIO
+       ========================================================================= */
+    const files = {
+      'index.html': `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>NoirSuite Preview</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="glass-card">
+    <span class="tag">NOIRSUITE</span>
+    <h1>NoirStudio Live</h1>
+    <p>Chỉnh sửa HTML, CSS, JS hoặc Markdown và xem kết quả trực tiếp.</p>
+    <button id="demoBtn">Tương tác ngay</button>
+  </div>
+  <script src="app.js"><\/script>
+</body>
+</html>`,
+      'style.css': `body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #050507;
+  color: #F5F5F7;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.glass-card {
+  padding: 2.2rem 2.6rem;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  text-align: center;
+  max-width: 360px;
+}
+.tag { font-size: 10px; letter-spacing: 0.14em; opacity: 0.6; }
+button {
+  margin-top: 1rem;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: #F5F5F7;
+  color: #050507;
+  font-weight: 600;
+  cursor: pointer;
+}`,
+      'app.js': `const btn = document.getElementById('demoBtn');
+if (btn) {
+  let count = 0;
+  btn.addEventListener('click', () => {
+    count++;
+    btn.textContent = \`Đã bấm \${count} lần\`;
+  });
+}`,
+      'README.md': `# NoirStudio Project
+
+> Part of the **NoirSuite** ecosystem by **NNTW**.
+
+## Tính năng
+- Trình soạn thảo mã nguồn với số dòng & Tìm/Thay thế
+- Xem trước trực tiếp **HTML/CSS/JS** (tự động nhúng \`style.css\` & \`app.js\`)
+- Hỗ trợ **Markdown** & **Mini Git** (Commit, Diff Viewer, Checkout)
+
+\`\`\`js
+console.log("Hello NoirSuite!");
+\`\`\``
+    };
+
+    let activeCodeFile = 'index.html';
+    let gitCommits = [];
+    const codeTA = document.getElementById('codeTextarea');
+    const lineNums = document.getElementById('lineNums');
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function syncEditor() {
+      const val = codeTA.value;
+      files[activeCodeFile] = val;
+      const lines = val.split('\n').length;
+      lineNums.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br/>');
+      updateCursor();
+      renderPreview();
+      renderFileList();
+    }
+
+    function updateCursor() {
+      const before = codeTA.value.slice(0, codeTA.selectionStart).split('\n');
+      document.getElementById('codeCursorPos').textContent = `Ln ${before.length}, Col ${before[before.length - 1].length + 1}`;
+    }
+
+    codeTA.addEventListener('input', syncEditor);
+    codeTA.addEventListener('click', updateCursor);
+    codeTA.addEventListener('keyup', updateCursor);
+    codeTA.addEventListener('scroll', () => { lineNums.scrollTop = codeTA.scrollTop; });
+    codeTA.addEventListener('keydown', e => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const s = codeTA.selectionStart, end = codeTA.selectionEnd;
+        codeTA.value = codeTA.value.slice(0, s) + '  ' + codeTA.value.slice(end);
+        codeTA.selectionStart = codeTA.selectionEnd = s + 2;
+        syncEditor();
+      }
+    });
+
+    function parseMd(md) {
+      return escapeHtml(md)
+        .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+        .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+        .replace(/^&gt; (.*$)/gm, '<blockquote>$1</blockquote>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/^- (.*$)/gm, '<li>$1</li>')
+        .replace(/\n\n/g, '<br/>');
+    }
+
+    function renderPreview() {
+      const iframe = document.getElementById('htmlPreviewFrame');
+      const mdPane = document.getElementById('mdPreviewPane');
+      const content = files[activeCodeFile] || '';
+      if (activeCodeFile.endsWith('.md')) {
+        iframe.style.display = 'none'; mdPane.style.display = 'block';
+        mdPane.innerHTML = parseMd(content);
+      } else {
+        mdPane.style.display = 'none'; iframe.style.display = 'block';
+        let html = activeCodeFile.endsWith('.html') ? content : (files['index.html'] || `<pre>${escapeHtml(content)}</pre>`);
+        if (files['style.css']) html = html.replace(/<link[^>]*href=["']style\.css["'][^>]*>/i, `<style>${files['style.css']}</style>`);
+        if (files['app.js']) html = html.replace(/<script[^>]*src=["']app\.js["'][^>]*><\/script>/i, `<script>${files['app.js']}<\/script>`);
+        iframe.srcdoc = html;
+      }
+    }
+
+    function openCodeFile(name) {
+      activeCodeFile = name;
+      document.getElementById('codeActiveName').textContent = name;
+      if (currentTab === 'code') document.getElementById('statusPill').textContent = name;
+      codeTA.value = files[name] || '';
+      syncEditor();
+    }
+
+    function loadCodeFile(file) {
+      const r = new FileReader();
+      r.onload = () => { files[file.name] = r.result; openCodeFile(file.name); showToast(`Opened ${file.name}`); };
+      r.readAsText(file);
+    }
+
+    function isModified(name) {
+      return gitCommits.length > 0 && (gitCommits[0].files[name] ?? '') !== (files[name] ?? '');
+    }
+
+    function renderFileList() {
+      const box = document.getElementById('fileListContainer');
+      box.innerHTML = '';
+      Object.keys(files).forEach(name => {
+        const row = document.createElement('div');
+        row.className = `file-row ${name === activeCodeFile ? 'active' : ''}`;
+        row.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;">${isModified(name) ? '<span class="mod-dot"></span>' : ''}${escapeHtml(name)}</span>`;
+        row.onclick = () => openCodeFile(name);
+        box.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll('#codeViewMode button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#codeViewMode button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('codeSplitContainer').className = 'code-split' + (b.dataset.mode !== 'split' ? ` mode-${b.dataset.mode}` : '');
+      });
+    });
+
+    document.getElementById('toggleFindBtn').addEventListener('click', () => document.getElementById('findBar').classList.toggle('open'));
+    document.getElementById('refreshPreviewBtn').addEventListener('click', renderPreview);
+    document.getElementById('replaceAllBtn').addEventListener('click', () => {
+      const f = document.getElementById('findInput').value, r = document.getElementById('replaceInput').value;
+      if (!f) return;
+      codeTA.value = codeTA.value.split(f).join(r);
+      syncEditor(); showToast('Replaced All');
+    });
+
+    document.querySelectorAll('#codeInspTabs button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#codeInspTabs button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('codeFilesTab').style.display = b.dataset.tab === 'files' ? 'flex' : 'none';
+        document.getElementById('codeGitTab').style.display = b.dataset.tab === 'git' ? 'flex' : 'none';
+      });
+    });
+
+    document.getElementById('cNewFileBtn').addEventListener('click', async () => {
+      const name = await openModal({ title: t('newFile'), showInput: true, defaultValue: 'untitled.js' });
+      if (name) { files[name] = ''; openCodeFile(name); }
+    });
+    document.getElementById('cUploadInput').addEventListener('change', e => e.target.files[0] && loadCodeFile(e.target.files[0]));
+    document.getElementById('cRenameBtn').addEventListener('click', async () => {
+      const name = await openModal({ title: t('rename'), showInput: true, defaultValue: activeCodeFile });
+      if (name && name !== activeCodeFile) { files[name] = files[activeCodeFile]; delete files[activeCodeFile]; openCodeFile(name); }
+    });
+    document.getElementById('cDeleteBtn').addEventListener('click', () => {
+      if (Object.keys(files).length <= 1) return showToast('Không thể xóa tệp cuối cùng');
+      delete files[activeCodeFile]; openCodeFile(Object.keys(files)[0]);
+    });
+    document.getElementById('cDownloadBtn').addEventListener('click', () => {
+      triggerDownload(new Blob([files[activeCodeFile] || ''], { type: 'text/plain;charset=utf-8' }), activeCodeFile);
+    });
+    document.getElementById('cBundleBtn').addEventListener('click', () => {
+      triggerDownload(new Blob([JSON.stringify(files, null, 2)], { type: 'application/json' }), 'NoirStudio_Workspace.json');
+    });
+
+    // Mini Git
+    function commitSnapshot(msg) {
+      gitCommits.unshift({
+        hash: Math.random().toString(16).slice(2, 9),
+        msg: msg || `Update ${activeCodeFile}`,
+        time: new Date().toLocaleTimeString(),
+        files: JSON.parse(JSON.stringify(files))
+      });
+      renderGitHistory();
+      renderFileList();
+    }
+
+    function showDiffModal(idx) {
+      const cur = gitCommits[idx].files[activeCodeFile] || '';
+      const prev = (gitCommits[idx + 1]?.files[activeCodeFile]) || '';
+      const a = prev.split('\n'), b = cur.split('\n'), max = Math.max(a.length, b.length);
+      let rows = '';
+      for (let i = 0; i < max; i++) {
+        if (a[i] === b[i]) rows += `<div class="diff-ctx">  ${escapeHtml(b[i] || '')}</div>`;
+        else {
+          if (a[i] !== undefined) rows += `<div class="diff-del">- ${escapeHtml(a[i])}</div>`;
+          if (b[i] !== undefined) rows += `<div class="diff-add">+ ${escapeHtml(b[i])}</div>`;
+        }
+      }
+      openModal({
+        title: `Diff — ${activeCodeFile} (${gitCommits[idx].hash})`,
+        html: `<div class="diff-box">${rows || '<div class="diff-ctx">No changes</div>'}</div>`,
+        wide: true, hideCancel: true
+      });
+    }
+
+    function renderGitHistory() {
+      const box = document.getElementById('gitHistoryContainer');
+      box.innerHTML = '';
+      gitCommits.forEach((c, idx) => {
+        const card = document.createElement('div');
+        card.className = 'commit-card';
+        card.innerHTML = `
+          <div style="font-size:12px;font-weight:600;">${escapeHtml(c.msg)}</div>
+          <div class="mono" style="font-size:10px;color:var(--text-secondary);">${c.hash} • ${c.time}</div>
+          <div style="display:flex;gap:6px;">
+            <button class="chip" data-act="diff">Diff</button>
+            ${idx > 0 ? '<button class="chip" data-act="restore">Checkout</button>' : '<span class="mono" style="font-size:10px;color:var(--accent-green);align-self:center;">HEAD</span>'}
+          </div>
+        `;
+        card.querySelector('[data-act="diff"]').onclick = () => showDiffModal(idx);
+        const res = card.querySelector('[data-act="restore"]');
+        if (res) res.onclick = () => {
+          Object.keys(files).forEach(k => delete files[k]);
+          Object.assign(files, JSON.parse(JSON.stringify(c.files)));
+          openCodeFile(Object.keys(files)[0]);
+          showToast(`Checked out ${c.hash}`);
+        };
+        box.appendChild(card);
+      });
+    }
+
+    document.getElementById('gitCommitBtn').addEventListener('click', () => {
+      const inp = document.getElementById('gitMsgInput');
+      commitSnapshot(inp.value.trim()); inp.value = '';
+      showToast('Committed Snapshot');
+    });
+
+    /* =========================================================================
+       7. KEYBOARD SHORTCUTS & INIT
+       ========================================================================= */
+    window.addEventListener('keydown', e => {
+      const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (currentTab === 'code') { commitSnapshot(`Quick save ${activeCodeFile}`); showToast('Saved & Committed'); }
+      } else if (!typing && e.code === 'Space') {
+        if (currentTab === 'audio') { e.preventDefault(); document.getElementById('audioPlayBtn').click(); }
+        else if (currentTab === 'video') { e.preventDefault(); document.getElementById('videoPlayBtn').click(); }
+      } else if (!typing && e.key.toLowerCase() === 'h') {
+        toggleZen();
+      } else if (!typing && e.key.toLowerCase() === 'b') {
+        openFeedback();
+      } else if (!typing && e.key.toLowerCase() === 't') {
+        document.getElementById('themeBtn').click();
+      } else if (!typing && ['1', '2', '3', '4'].includes(e.key)) {
+        switchTab(['intro', 'audio', 'video', 'code'][parseInt(e.key, 10) - 1]);
+      }
+    });
+
+    window.addEventListener('load', () => {
+      // Auto-render SVG Favicon to 180x180 PNG for Apple Touch & Shortcut icons
+      const svgFav = document.getElementById('app-favicon');
+      if (svgFav && svgFav.href) {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas'); c.width = 180; c.height = 180;
+            c.getContext('2d').drawImage(img, 0, 0, 180, 180);
+            const png = c.toDataURL('image/png');
+            document.getElementById('app-apple-icon').href = png;
+            document.getElementById('app-shortcut-icon').href = png;
+          } catch (_) {}
+        };
+        img.src = svgFav.href;
+      }
+
+      applyTheme();
+      applyI18n('vi');
+      commitSnapshot('Initial NoirStudio workspace');
+      openCodeFile('index.html');
+      switchTab('intro');
+    });
+  </script>
+</body>
+</html>
