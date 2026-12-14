@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./logo.png" alt="NoirStudio Logo" width="180" />
+<img src="./logo.PNG" alt="NoirStudio Logo" width="180" />
 
 # NoirStudio
 
