@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="./logo.PNG" alt="NoirStudio Logo" width="180" />
+<img src="./logo.png" alt="NoirStudio Logo" width="180" />
 
 # NoirStudio
 
-**Trạm Sáng Tạo Đa Năng Toàn Diện — All-in-One Web Studio**  
-*Một phần của hệ sinh thái **NoirSuite** bởi **NNTW***
+**All-in-One Creative Web Workstation**  
+*Part of the **NoirSuite** ecosystem by **NNTW***
 
 [![Single File](https://img.shields.io/badge/Architecture-Single--File%20HTML-000000?style=flat-square&logo=html5&logoColor=white)](#)
 [![Client-Side](https://img.shields.io/badge/Processing-100%25%20Client--Side-111111?style=flat-square)](#)
@@ -17,101 +17,101 @@
 
 ---
 
-## Giới thiệu
+## Overview
 
-**NoirStudio** là ứng dụng web chỉnh sửa đa phương tiện và lập trình **tất cả trong một**, được đóng gói trọn vẹn trong **một tệp HTML duy nhất**. Không cần cài đặt phần mềm nặng máy, không cần tải thư viện ngoài (Zero CDN) và không gửi dữ liệu lên máy chủ — mọi thao tác xử lý âm thanh, dựng video, viết mã nguồn và quản lý phiên bản Git đều chạy trực tiếp trên trình duyệt với quyền riêng tư tuyệt đối.
+**NoirStudio** is an all-in-one multimedia editing and coding web workstation packed into a **single HTML file**. No heavy desktop software installation, no external CDN dependencies, and zero server uploads — every audio edit, video grade, code preview, and Git snapshot runs 100% locally in your browser with complete privacy.
 
-Thiết kế theo ngôn ngữ **NoirSuite Liquid Glass** tối giản, độ tương phản cao trên nền OLED đen sâu (`#000000`), tối ưu trải nghiệm mượt mà trên cả máy tính lẫn thiết bị di động (Mobile-First).
+Crafted with the minimalist, high-contrast **NoirSuite Liquid Glass** design language on a deep OLED black (`#000000`) canvas, delivering a fluid experience across both desktop and mobile devices.
 
 ---
 
-## Tính năng cốt lõi
+## Core Features
 
 ### 1. Audio Studio
-- Hiển thị **sóng âm tương tác** trực quan, hỗ trợ kéo chọn điểm cắt **In / Out**.
-- Hiệu ứng **viền phát sáng theo Bass** thời gian thực.
-- Tùy chỉnh tốc độ phát (Speed/Pitch), âm lượng, **EQ 3 băng tần**, Fade In / Fade Out.
-- Tích hợp sẵn các preset phổ biến (**Slowed**, **Sped Up**, **Bass Boost**...) và trình **tạo nhạc mẫu** để thử nghiệm tức thì.
-- Xuất tệp âm thanh **WAV** trực tiếp từ trình duyệt.
+- Interactive **waveform visualizer** with direct **In / Out** trim controls.
+- Real-time **bass-reactive edge glow** feedback.
+- Adjustable playback speed/pitch, master volume, **3-Band EQ (Bass / Mid / Treble)**, and Fade In / Fade Out.
+- Built-in presets (**Original**, **Slowed**, **Sped Up**, **Bass Boost**) and an instant **Demo Beat** generator.
+- Export uncompressed **WAV** audio files directly from the browser.
 
 ### 2. Video Studio
-- Bộ dựng **compositor thời gian thực** trên nền Canvas.
-- Cắt đoạn video, xoay/lật khung hình, chỉnh màu và áp dụng các **Noir Presets**.
-- Chèn chữ trực tiếp lên khung hình video.
-- Tích hợp trình **tạo video mẫu**, chụp ảnh khung hình (**PNG**) và xuất video **WebM**.
+- Real-time HTML5 Canvas **video compositor**.
+- Timeline **In / Out** trimming, 90° rotation, horizontal flip, and cinematic **Noir Presets** (*Noir B&W*, *Cyber Teal*, *Warm Cinema*, *High Contrast*).
+- Live **Text Overlay** with customizable font size, color, and position.
+- Built-in **Demo Video** generator, instant **PNG** frame snapshots, and **WebM** video export.
 
 ### 3. Code, HTML, Markdown & Mini Git Studio
-- Quản lý đa tệp trực tiếp trong không gian làm việc, hỗ trợ kéo-thả tệp tự động phân loại.
-- Trình soạn thảo hỗ trợ số dòng, Tìm & Thay thế nhanh.
-- **Live Preview** tức thì cho **HTML** (tự động nhúng CSS/JS liên kết) và **Markdown**.
-- **Mini Git cục bộ**: tạo bản lưu (Commit snapshot), xem so sánh thay đổi trực quan (**Diff Viewer**) và khôi phục phiên bản cũ (**Checkout**).
+- Multi-file workspace management with drag-and-drop auto-routing.
+- Code editor with line numbers, Tab indentation, and **Find / Replace**.
+- Instant **Live Preview** for **HTML** (auto-injecting `style.css` & `app.js`) and **Markdown** (`README.md`).
+- **Local Mini Git**: create **Commit Snapshots**, inspect line-by-line changes with the **Diff Viewer**, and restore previous states via **Checkout**.
 
-### 4. Giao diện & Trải nghiệm
-- **NoirSuite Liquid Glass**: Hiệu ứng kính mờ `blur(32px) saturate(180%)` với viền specular 1px sắc nét.
-- **Fullscreen Stage + Floating HUD**: Thanh điều hướng Pill nổi, Dock nổi ở đáy màn hình, **Control Center** nổi bên phải (tự chuyển thành **Bottom-Sheet** trên điện thoại).
-- **Chế độ hiển thị**: Chuyển đổi linh hoạt **Dark (OLED) / Light / Auto** và **Zen Mode (`H`)** ẩn toàn bộ thanh công cụ.
-- **Đa ngôn ngữ tức thì (8 ngôn ngữ)**: Tiếng Việt (mặc định), English, 日本語, 한국어, 中文, Français, Español, Deutsch.
+### 4. Interface & Experience
+- **NoirSuite Liquid Glass**: `blur(32px) saturate(180%)` frosted glass surfaces with crisp 1px specular borders.
+- **Fullscreen Stage + Floating HUD**: Floating top Pill HUD, bottom Dock, and right-side **Control Center** (automatically adapts into a touch-friendly **Bottom-Sheet** on mobile).
+- **Display Modes**: Seamless **Dark (OLED) / Light / Auto** theme switching and **Zen Mode (`H`)** to hide all HUD elements.
+- **8 Built-in Languages**: Instant switching across Vietnamese, English, Japanese, Korean, Chinese, French, Spanish, and German.
 
 ---
 
-## Bắt đầu nhanh
+## Quick Start
 
-Vì toàn bộ ứng dụng nằm gọn trong một tệp HTML độc lập không phụ thuộc CDN, bạn có thể chạy ngay lập tức:
+Because the entire application lives inside a single zero-CDN HTML file, you can run it immediately:
 
-1. Tải tệp `index.html` (hoặc `omni_studio.html`) từ kho lưu trữ về máy.
-2. Nhấp đúp để mở trực tiếp bằng bất kỳ trình duyệt hiện đại nào (**Chrome**, **Edge**, **Safari**, **Firefox**).
+1. Download `index.html` (or `omni_studio.html`) from this repository.
+2. Double-click to open it directly in any modern browser (**Chrome**, **Edge**, **Safari**, **Firefox**).
 
-Hoặc triển khai trực tiếp qua **GitHub Pages** / máy chủ cục bộ:
+Or deploy via **GitHub Pages** / run locally:
 
 ```bash
-# Clone kho lưu trữ
+# Clone the repository
 git clone https://github.com/<your-username>/NoirStudio.git
 cd NoirStudio
 
-# Mở nhanh bằng local server (tùy chọn)
+# Serve locally (optional)
 npx serve .
 ```
 
 ---
 
-## Phím tắt
+## Keyboard Shortcuts
 
-| Phím tắt | Chức năng |
+| Shortcut | Action |
 | :--- | :--- |
-| `1` – `4` | Chuyển nhanh giữa **Giới thiệu**, **Audio**, **Video**, **Code & Git** |
-| `Space` | Phát / Tạm dừng trong Audio & Video Studio |
-| `H` | Bật / Tắt **Zen Mode** (ẩn toàn bộ HUD & Dock) |
-| `T` | Chuyển đổi chế độ giao diện (**Dark / Light / Auto**) |
-| `B` | Mở hộp thoại **Góp ý & Liên hệ** |
-| `Ctrl + S` / `⌘ + S` | Lưu nhanh & Commit tệp đang chỉnh sửa trong Code Studio |
+| `1` – `4` | Switch between **Overview**, **Audio**, **Video**, and **Code & Git** |
+| `Space` | Play / Pause in Audio & Video Studio |
+| `H` | Toggle **Zen Mode** (hide all HUD & Dock) |
+| `T` | Cycle theme (**Dark / Light / Auto**) |
+| `B` | Open **Feedback & Contact** modal |
+| `Ctrl + S` / `⌘ + S` | Quick save & commit active file in Code Studio |
 
 ---
 
-## Công nghệ sử dụng
+## Tech Stack
 
-- **Core**: Vanilla HTML5, CSS3 (Glassmorphism / Liquid Glass), JavaScript (ES6+)
-- **Audio Engine**: Web Audio API, OfflineAudioContext (xuất WAV thuần trình duyệt)
-- **Video Engine**: HTML5 Canvas 2D Compositor, MediaRecorder API (xuất WebM / PNG)
-- **Brand Identity**: Favicon SVG tối giản nhúng trực tiếp kèm tự động kết xuất PNG 180×180 (Apple Touch Icon)
-
----
-
-## Hệ sinh thái NoirSuite
-
-**NoirStudio** là thành viên trong hệ sinh thái ứng dụng web tối giản **NoirSuite** phát triển bởi **NNTW**:
-
-- **NoirLight** — Đèn studio màn hình toàn diện với dải nhiệt màu và hiệu ứng ánh sáng thời gian thực.
-- **NoirFlash** — Bảng điều khiển ánh sáng & flash Liquid Glass tối giản.
-- **NoirBass** — Không gian trải nghiệm và tinh chỉnh âm trầm chuyên sâu.
-- **NoirStudio** — Trạm sáng tạo đa năng cho Audio, Video, Code & Mini Git.
+- **Core**: Vanilla HTML5, CSS3 (Liquid Glass), JavaScript (ES6+)
+- **Audio Engine**: Web Audio API, `OfflineAudioContext` (client-side 16-bit PCM WAV encoder)
+- **Video Engine**: HTML5 Canvas 2D Compositor, `MediaRecorder` API (WebM & PNG export)
+- **Brand Identity**: Embedded minimalist SVG Favicon with automatic 180×180 PNG rendering for Apple Touch & Shortcut icons
 
 ---
 
-## Liên hệ & Góp ý
+## NoirSuite Ecosystem
 
-Mọi ý kiến đóng góp, báo lỗi hoặc đề xuất tính năng mới vui lòng liên hệ trực tiếp:
+**NoirStudio** is part of the minimalist **NoirSuite** web ecosystem created by **NNTW**:
 
-- **Tác giả**: NNTW · NoirSuite Creator
+- **NoirLight** — Fullscreen studio softbox & lighting tool with real-time color temperature and brightness control.
+- **NoirFlash** — Minimalist Liquid Glass flash & ambient color panel for photography and video.
+- **NoirBass** — Immersive audio experience with real-time bass-reactive visual feedback.
+- **NoirStudio** — All-in-one creative workstation for Audio, Video, Code & Mini Git.
+
+---
+
+## Contact & Feedback
+
+For feedback, bug reports, or collaboration inquiries:
+
+- **Author**: NNTW · NoirSuite Creator
 - **Email**: [noirsuite@hotmail.com](mailto:noirsuite@hotmail.com)
 - **TikTok**: [@nnt.nw](https://www.tiktok.com/@nnt.nw)
 
