@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./logo.png" alt="NoirStudio Logo" width="180" />
+
 # NoirStudio
 
 **Trạm Sáng Tạo Đa Năng Toàn Diện — All-in-One Web Studio**  
@@ -29,7 +31,7 @@ Thiết kế theo ngôn ngữ **NoirSuite Liquid Glass** tối giản, độ tư
 - Hiển thị **sóng âm tương tác** trực quan, hỗ trợ kéo chọn điểm cắt **In / Out**.
 - Hiệu ứng **viền phát sáng theo Bass** thời gian thực.
 - Tùy chỉnh tốc độ phát (Speed/Pitch), âm lượng, **EQ 3 băng tần**, Fade In / Fade Out.
-- Tích hợp sẵn các preset phổ biến (**Slowed**, **Sped-up**,...) và trình **tạo nhạc mẫu** để thử nghiệm tức thì.
+- Tích hợp sẵn các preset phổ biến (**Slowed**, **Sped Up**, **Bass Boost**...) và trình **tạo nhạc mẫu** để thử nghiệm tức thì.
 - Xuất tệp âm thanh **WAV** trực tiếp từ trình duyệt.
 
 ### 2. Video Studio
@@ -40,7 +42,7 @@ Thiết kế theo ngôn ngữ **NoirSuite Liquid Glass** tối giản, độ tư
 
 ### 3. Code, HTML, Markdown & Mini Git Studio
 - Quản lý đa tệp trực tiếp trong không gian làm việc, hỗ trợ kéo-thả tệp tự động phân loại.
-- **Tô màu cú pháp đa ngôn ngữ** cùng tính năng Tìm & Thay thế.
+- Trình soạn thảo hỗ trợ số dòng, Tìm & Thay thế nhanh.
 - **Live Preview** tức thì cho **HTML** (tự động nhúng CSS/JS liên kết) và **Markdown**.
 - **Mini Git cục bộ**: tạo bản lưu (Commit snapshot), xem so sánh thay đổi trực quan (**Diff Viewer**) và khôi phục phiên bản cũ (**Checkout**).
 
@@ -63,7 +65,7 @@ Hoặc triển khai trực tiếp qua **GitHub Pages** / máy chủ cục bộ:
 
 ```bash
 # Clone kho lưu trữ
-git clone [https://github.com/](https://github.com/)<your-username>/NoirStudio.git
+git clone https://github.com/<your-username>/NoirStudio.git
 cd NoirStudio
 
 # Mở nhanh bằng local server (tùy chọn)
@@ -81,7 +83,7 @@ npx serve .
 | `H` | Bật / Tắt **Zen Mode** (ẩn toàn bộ HUD & Dock) |
 | `T` | Chuyển đổi chế độ giao diện (**Dark / Light / Auto**) |
 | `B` | Mở hộp thoại **Góp ý & Liên hệ** |
-| `Ctrl + S` / `⌘ + S` | Lưu nhanh tệp đang chỉnh sửa trong Code Studio |
+| `Ctrl + S` / `⌘ + S` | Lưu nhanh & Commit tệp đang chỉnh sửa trong Code Studio |
 
 ---
 
